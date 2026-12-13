@@ -123,8 +123,8 @@
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое объектно-ориентированное программирование (ООП)?</summary>
         <div class="answer">
-          <p>ООП — это парадигма программирования, в которой программа строится из <b>объектов</b> — экземпляров классов, объединяющих данные (свойства) и поведение (методы). Такой подход позволяет моделировать реальные сущности, повторно использовать код и скрывать внутреннюю реализацию.</p>
-          <p>Основные идеи: инкапсуляция, наследование, полиморфизм и абстракция.</p>
+          <p>ООП — парадигма, в которой программа строится из <b>объектов</b> — экземпляров классов. Объект объединяет данные (свойства) и поведение (методы). Это позволяет моделировать реальные сущности, переиспользовать код и скрывать реализацию.</p>
+          <p>Основные принципы: инкапсуляция, наследование, полиморфизм и абстракция.</p>
 <pre><code>class User {
   constructor(name) { this.name = name; }
   greet() { return 'Привет, ' + this.name; }
@@ -137,7 +137,7 @@ console.log(u.greet());</code></pre>
         <summary><span class="tag">Теория 2</span>В чём разница между методами GET и POST?</summary>
         <div class="answer">
           <p><b>GET</b> запрашивает данные: параметры передаются в строке запроса (URL), он не должен изменять состояние, может кэшироваться и имеет ограничение длины URL.</p>
-          <p><b>POST</b> отправляет данные в теле запроса: используется для создания/изменения ресурсов, не кэшируется, не имеет жёсткого ограничения на объём и не показывает данные в URL.</p>
+          <p><b>POST</b> — когда отправляем данные в теле запроса: так обычно создают и меняют ресурсы. Такие запросы не кэшируются, объём почти не ограничен, и в адресе ничего лишнего не видно.</p>
           <p>Пример: <code>GET /users?id=1</code> и <code>POST /users</code> с JSON в теле.</p>
         </div>
       </details>
@@ -165,6 +165,19 @@ console.log(u.greet());</code></pre>
 &lt;/script&gt;</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 1</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Парадигма</b> — способ организации подхода к написанию программ.</li>
+            <li><b>Класс</b> — шаблон, по которому создаются объекты.</li>
+            <li><b>Экземпляр</b> — конкретный объект, созданный по классу.</li>
+            <li><b>Инкапсуляция</b> — объединение данных и методов со скрытием внутренней реализации.</li>
+            <li><b>Идемпотентность</b> — повторный вызов даёт тот же результат (GET идемпотентен, POST нет).</li>
+            <li><b>createElement</b> — создаёт новый DOM-узел.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-2">
@@ -173,18 +186,18 @@ console.log(u.greet());</code></pre>
         <summary><span class="tag">Теория 1</span>Назовите четыре основных принципа ООП.</summary>
         <div class="answer">
           <ul>
-            <li><b>Инкапсуляция</b> — скрытие внутреннего состояния и доступ через интерфейс.</li>
-            <li><b>Наследование</b> — дочерний класс получает свойства и методы родителя.</li>
+            <li><b>Инкапсуляция</b> — прячем внутренности объекта и даём доступ к ним только через понятный интерфейс.</li>
+            <li><b>Наследование</b> — дочерний класс забирает свойства и методы родителя и при желании добавляет своё.</li>
             <li><b>Полиморфизм</b> — один интерфейс, разные реализации.</li>
-            <li><b>Абстракция</b> — выделение главного и сокрытие деталей реализации.</li>
+            <li><b>Абстракция</b> — оставляем главное и убираем лишние детали реализации.</li>
           </ul>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое кодировка параметров в HTTP?</summary>
         <div class="answer">
-          <p>Параметры URL кодируются по правилам <b>percent-encoding</b>: недопустимые и специальные символы заменяются на <code>%XX</code> (пробел — <code>%20</code>), кириллица кодируется в UTF-8.</p>
-          <p>В JavaScript используют <code>encodeURIComponent()</code> / <code>decodeURIComponent()</code>, а для сборки строки запроса — <code>URLSearchParams</code>.</p>
+          <p>Пробелы, спецсимволы и кириллицу нельзя передавать в URL как есть — их кодируют по правилам <b>percent-encoding</b>: недопустимый символ заменяется на <code>%XX</code> (пробел — <code>%20</code>), кириллица кодируется в UTF-8.</p>
+          <p>В JS для этого есть <code>encodeURIComponent()</code> и обратная <code>decodeURIComponent()</code>, а чтобы аккуратно собрать строку запроса — <code>URLSearchParams</code>.</p>
 <pre><code>const params = new URLSearchParams({ q: 'поиск', page: 2 });
 console.log(params.toString()); // q=%D0%BF...&amp;page=2</code></pre>
         </div>
@@ -206,6 +219,18 @@ console.log(params.toString()); // q=%D0%BF...&amp;page=2</code></pre>
 &lt;/script&gt;</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 2</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Абстракция</b> — выделение существенных характеристик и отбрасывание несущественных.</li>
+            <li><b>Наследование</b> — повторное использование свойств и методов родителя.</li>
+            <li><b>Полиморфизм</b> — один интерфейс, разные реализации.</li>
+            <li><b>Инкапсуляция</b> — скрытие состояния за публичным интерфейсом.</li>
+            <li><b>URL-кодирование</b> — замена недопустимых символов на <code>%XX</code> (<code>encodeURIComponent</code>).</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-3">
@@ -213,20 +238,20 @@ console.log(params.toString()); // q=%D0%BF...&amp;page=2</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое инкапсуляция? Приведите простой пример.</summary>
         <div class="answer">
-          <p>Инкапсуляция — это объединение данных и методов в одном классе и <b>скрытие</b> внутреннего состояния от прямого доступа снаружи. Доступ к данным предоставляется через публичные методы, геттеры и сеттеры, которые могут проверять значения.</p>
+          <p>Инкапсуляция — объединение данных и методов в одном классе и <b>скрытие</b> внутреннего состояния от прямого доступа. Наружу доступны только методы, геттеры и сеттеры, через которые можно проверить значения.</p>
 <pre><code>class Account {
   #balance = 0;
   deposit(sum) { if (sum &gt; 0) this.#balance += sum; }
   get balance() { return this.#balance; }
 }</code></pre>
-          <p>Поле <code>#balance</code> приватное: изменить его напрямую снаружи нельзя.</p>
+          <p>Поле <code>#balance</code> приватное: снаружи к нему не подобраться, изменить баланс можно только через метод <code>deposit</code>, который проверяет сумму.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое Cookie в HTTP?</summary>
         <div class="answer">
           <p>Cookie — небольшие текстовые данные, которые сервер отправляет клиенту заголовком <code>Set-Cookie</code>. Браузер хранит их и автоматически отправляет обратно в заголовке <code>Cookie</code> при каждом запросе к тому же домену.</p>
-          <p>Используются для сессий, авторизации, настроек и отслеживания. Ограничение — около 4 КБ. Важные атрибуты: <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>, <code>Expires/Max-Age</code>.</p>
+          <p>Их используют для сессий, авторизации, настроек и аналитики. Размер — до 4 КБ. Полезные атрибуты: <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>, <code>Expires/Max-Age</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -240,6 +265,19 @@ console.log(params.toString()); // q=%D0%BF...&amp;page=2</code></pre>
     document.getElementById('title').textContent = 'Привет, мир!';
   });
 &lt;/script&gt;</code></pre>
+        </div>
+      </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 3</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Приватное поле</b> (<code>#</code>) — свойство, доступное только внутри класса.</li>
+            <li><b>Геттер</b> — метод для чтения свойства.</li>
+            <li><b>Сеттер</b> — метод для записи свойства с проверкой.</li>
+            <li><b>Cookie</b> — небольшие данные, которые сервер передаёт клиенту.</li>
+            <li><b>Set-Cookie</b> — заголовок ответа, устанавливающий cookie.</li>
+            <li><b>textContent</b> — текст элемента без HTML-разметки.</li>
+          </ul>
         </div>
       </details>
     </article>
@@ -260,7 +298,7 @@ class Dog extends Animal {
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое сессии в HTTP?</summary>
         <div class="answer">
-          <p>Сессия — серверный механизм сохранения состояния между запросами. При первом обращении сервер создаёт сессию, хранит её данные у себя и выдаёт клиенту идентификатор (обычно в cookie). При следующих запросах по этому id сервер находит данные сессии.</p>
+          <p>Сессия — это серверный способ «запомнить» клиента между запросами. При первом заходе сервер заводит сессию, хранит её данные у себя и отдаёт клиенту только идентификатор (обычно в cookie). В следующий раз по этому id сервер находит нужные данные.</p>
           <p>Отличие от cookie: cookie хранится на клиенте, а данные сессии — на сервере.</p>
         </div>
       </details>
@@ -275,6 +313,19 @@ console.log(has777('Call: 8-777-123-45-67')); // true
 console.log(has777('Call: 8-555-123-45-67')); // false</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 4</summary>
+        <div class="answer">
+          <ul>
+            <li><b>extends</b> — ключевое слово наследования класса.</li>
+            <li><b>super</b> — вызов родительского конструктора или метода.</li>
+            <li><b>Прототип</b> — объект, от которого экземпляр наследует свойства и методы.</li>
+            <li><b>Сессия</b> — состояние пользователя, хранимое на сервере.</li>
+            <li><b>session id</b> — идентификатор сессии, обычно в cookie.</li>
+            <li><b>RegExp.test</b> — проверяет наличие совпадения.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-5">
@@ -282,7 +333,7 @@ console.log(has777('Call: 8-555-123-45-67')); // false</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое полиморфизм в ООП?</summary>
         <div class="answer">
-          <p>Полиморфизм — способность объектов разных классов по-разному реагировать на один и тот же вызов (один интерфейс — разные реализации). В JavaScript он достигается переопределением методов в дочерних классах и утиной типизацией.</p>
+          <p>Полиморфизм — способность объектов разных классов по-разному реагировать на один и тот же вызов (один интерфейс — разные реализации). В JavaScript достигается переопределением методов в дочерних классах и утиной типизацией.</p>
 <pre><code>class Dog { speak() { return 'Гав'; } }
 class Cat { speak() { return 'Мяу'; } }
 [Dog, Cat].forEach(C =&gt; console.log(new C().speak()));</code></pre>
@@ -291,8 +342,8 @@ class Cat { speak() { return 'Мяу'; } }
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое базовая аутентификация (Basic Auth) в HTTP?</summary>
         <div class="answer">
-          <p>Basic Auth — способ аутентификации, при котором клиент отправляет заголовок <code>Authorization: Basic base64(login:password)</code>. Логин и пароль кодируются base64 (это <b>не шифрование</b>), поэтому способ допустим только поверх HTTPS.</p>
-          <p>Сервер декодирует значение и проверяет пару логин/пароль.</p>
+          <p>Basic Auth — способ аутентификации: клиент отправляет заголовок <code>Authorization: Basic base64(login:password)</code>. Логин и пароль кодируются base64 (это <b>не шифрование</b>), поэтому способ допустим только поверх HTTPS.</p>
+          <p>Сервер раскодирует строку и сверяет логин с паролем.</p>
         </div>
       </details>
       <details class="qa">
@@ -306,6 +357,18 @@ console.log(formatPhone('8-777-123-45-67'));
 // 8 777 123 45 67</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 5</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Переопределение метода</b> — замена реализации метода родителя.</li>
+            <li><b>Утиная типизация</b> — важно поведение объекта, а не его тип.</li>
+            <li><b>Base64</b> — кодирование данных в текст (не шифрование).</li>
+            <li><b>Authorization</b> — заголовок с учётными данными клиента.</li>
+            <li><b>String.replace</b> — замена подстроки по строке или регулярному выражению.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-6">
@@ -313,7 +376,7 @@ console.log(formatPhone('8-777-123-45-67'));
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое фабричная функция?</summary>
         <div class="answer">
-          <p>Фабричная функция — функция, которая создаёт и возвращает новый объект, инкапсулируя логику его создания. Вызывается без <code>new</code> и удобна, когда нужно гибко собирать объекты или скрывать детали конструктора.</p>
+          <p>Фабричная функция — это функция, которая создаёт и возвращает новый объект, пряча всю логику его создания внутри себя. Вызывается без <code>new</code>. Удобно, когда объекты нужно собирать гибко или не хочется светить конструктор.</p>
 <pre><code>function createUser(name) {
   return {
     name,
@@ -326,8 +389,8 @@ const u = createUser('Али');</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое коды перенаправления (3xx)?</summary>
         <div class="answer">
-          <p>Коды 3xx сообщают, что ресурс находится по другому адресу и клиенту нужно выполнить перенаправление. Новый адрес передаётся в заголовке <code>Location</code>.</p>
-          <p>Основные: <b>301</b> — постоянный редирект, <b>302/307</b> — временный, <b>304</b> — ресурс не изменился (используется кэш).</p>
+          <p>Коды 3xx говорят: «ресурс теперь в другом месте, иди туда». Куда именно — написано в заголовке <code>Location</code>.</p>
+          <p>Что чаще всего встречается: <b>301</b> — переехал навсегда, <b>302/307</b> — временно, <b>304</b> — ничего не изменилось, бери из кэша.</p>
         </div>
       </details>
       <details class="qa">
@@ -345,6 +408,18 @@ console.log(
 // ['a@university.edu', 'b@university.edu', 'c@university.edu']</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 6</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Фабричная функция</b> — функция, возвращающая новый объект без <code>new</code>.</li>
+            <li><b>Редирект</b> — перенаправление клиента на другой URL (коды 3xx).</li>
+            <li><b>301</b> — постоянное перенаправление.</li>
+            <li><b>302/307</b> — временное перенаправление.</li>
+            <li><b>Array.map</b> — новый массив из результатов преобразования.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-7">
@@ -352,7 +427,7 @@ console.log(
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое функция-конструктор? Как она вызывается?</summary>
         <div class="answer">
-          <p>Функция-конструктор — обычная функция, которую вызывают через <code>new</code>. При этом создаётся новый объект, <code>this</code> указывает на него, а свойства задаются через <code>this</code>. Если функция не вернула объект явно, результатом будет этот новый объект.</p>
+          <p>Функция-конструктор — обычная функция, которую вызывают через <code>new</code>. Создаётся новый объект, <code>this</code> указывает на него, а свойства задаются через <code>this</code>. Если функция не вернула объект явно, результатом будет этот новый объект.</p>
 <pre><code>function User(name) { this.name = name; }
 const u = new User('Али');
 console.log(u.name); // Али</code></pre>
@@ -362,7 +437,7 @@ console.log(u.name); // Али</code></pre>
         <summary><span class="tag">Теория 2</span>Чем HTTPS отличается от HTTP?</summary>
         <div class="answer">
           <p>HTTPS — это HTTP поверх TLS/SSL. Трафик <b>шифруется</b>, обеспечивается целостность данных и аутентификация сервера через сертификат, поэтому его нельзя прочитать или подменить по пути.</p>
-          <p>HTTP передаёт данные открытым текстом. HTTPS использует порт 443 (HTTP — 80).</p>
+          <p>Обычный HTTP гонит всё открытым текстом. HTTPS по умолчанию на порту 443, HTTP — на 80.</p>
         </div>
       </details>
       <details class="qa">
@@ -377,6 +452,19 @@ console.log(isMailCom('student@example.org')); // false</code></pre>
           <p>Важно: проверяется именно подстрока. <code>gmail.com</code> тоже содержит <code>mail.com</code>, поэтому если нужен строго домен, используйте <code>/@mail\.com$/</code>.</p>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 7</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Функция-конструктор</b> — функция, вызываемая с <code>new</code>.</li>
+            <li><b>new</b> — оператор создания экземпляра.</li>
+            <li><b>this</b> — ссылка на текущий объект (контекст вызова).</li>
+            <li><b>TLS</b> — протокол шифрования транспортного уровня.</li>
+            <li><b>Сертификат</b> — подтверждает подлинность сервера.</li>
+            <li><b>String.includes</b> — проверка наличия подстроки.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-8">
@@ -384,7 +472,7 @@ console.log(isMailCom('student@example.org')); // false</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое класс в JavaScript?</summary>
         <div class="answer">
-          <p>Класс — это синтаксис (сахар над прототипами) для создания объектов с общими свойствами и методами. Объявляется через <code>class</code>, имеет <code>constructor</code>, методы, геттеры/сеттеры, приватные поля <code>#</code>, статические члены и наследование <code>extends</code>.</p>
+          <p>Класс — синтаксис для создания объектов с общими свойствами и методами (сахар над прототипами). Объявляется через <code>class</code>: есть <code>constructor</code>, методы, геттеры/сеттеры, приватные поля <code>#</code>, статические члены и наследование через <code>extends</code>.</p>
 <pre><code>class User {
   constructor(name) { this.name = name; }
   greet() { return 'Привет, ' + this.name; }
@@ -396,7 +484,7 @@ const u = new User('Али');</code></pre>
         <summary><span class="tag">Теория 2</span>Что такое регулярные выражения?</summary>
         <div class="answer">
           <p>Регулярное выражение — это шаблон для поиска, проверки и замены подстрок по заданным правилам. Он состоит из литералов, метасимволов, символьных классов, квантификаторов и групп.</p>
-          <p>Применяются в методах <code>test</code>, <code>exec</code>, <code>match</code>, <code>replace</code>, <code>search</code>, <code>split</code>.</p>
+          <p>На практике его подключают к методам <code>test</code>, <code>exec</code>, <code>match</code>, <code>replace</code>, <code>search</code> и <code>split</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -417,6 +505,17 @@ async function run() {
 run();</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 8</summary>
+        <div class="answer">
+          <ul>
+            <li><b>class</b> — синтаксис объявления класса поверх прототипов.</li>
+            <li><b>constructor</b> — метод инициализации экземпляра.</li>
+            <li><b>Регулярное выражение</b> — шаблон поиска, проверки и замены строк.</li>
+            <li><b>async</b> — пометка функции, всегда возвращающей Promise.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-9">
@@ -424,7 +523,7 @@ run();</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое геттеры и сеттеры в классе?</summary>
         <div class="answer">
-          <p>Геттер (<code>get</code>) и сеттер (<code>set</code>) — специальные методы, которые позволяют читать и записывать свойство как обычное поле, но с дополнительной логикой: валидацией, вычислением или побочными эффектами.</p>
+          <p>Геттер (<code>get</code>) и сеттер (<code>set</code>) позволяют читать и записывать свойство как обычное поле, но с дополнительной логикой: валидацией, вычислением или побочными эффектами.</p>
 <pre><code>class User {
   #age = 0;
   get age() { return this.#age; }
@@ -436,8 +535,8 @@ run();</code></pre>
         <summary><span class="tag">Теория 2</span>Как создать регулярное выражение в JavaScript? Два способа.</summary>
         <div class="answer">
           <ol>
-            <li>Литерал: <code>/pattern/flags</code>, например <code>/\d+/g</code>.</li>
-            <li>Конструктор: <code>new RegExp('pattern', 'flags')</code>, например <code>new RegExp('\\d+', 'g')</code> — удобно, когда шаблон собирается динамически.</li>
+            <li>Литералом — <code>/pattern/flags</code>, например <code>/\d+/g</code>. Так пишут, когда шаблон известен заранее.</li>
+            <li>Через конструктор — <code>new RegExp('pattern', 'flags')</code>, например <code>new RegExp('\\d+', 'g')</code>; удобно, когда шаблон собирается динамически.</li>
           </ol>
         </div>
       </details>
@@ -450,6 +549,18 @@ run();</code></pre>
   .then(s =&gt; console.log(s)); // HELLO WORLD</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 9</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Геттер</b> (<code>get</code>) — свойство-метод для чтения.</li>
+            <li><b>Сеттер</b> (<code>set</code>) — свойство-метод для записи.</li>
+            <li><b>Литерал regex</b> — шаблон между слэшами <code>/.../</code>.</li>
+            <li><b>Конструктор RegExp</b> — создание выражения из строки.</li>
+            <li><b>Promise.then</b> — обработчик результата, возвращает новый промис.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-10">
@@ -457,7 +568,7 @@ run();</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое статические свойства и методы?</summary>
         <div class="answer">
-          <p>Статические члены принадлежат самому классу, а не его экземплярам. Они объявляются словом <code>static</code> и вызываются через имя класса: <code>ClassName.method()</code>. Используются для утилит, фабрик, счётчиков и общих настроек.</p>
+          <p>Статические члены — это общее для всех: они висят на самом классе, а не на его экземплярах. Объявляются словом <code>static</code> и вызываются прямо через класс: <code>ClassName.method()</code>. Удобно для утилит, фабрик, счётчиков и общих настроек.</p>
 <pre><code>class MathUtil {
   static double(n) { return n * 2; }
 }
@@ -467,13 +578,13 @@ MathUtil.double(5); // 10</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое флаги регулярных выражений? Назовите хотя бы два.</summary>
         <div class="answer">
-          <p>Флаги меняют поведение регулярного выражения. Основные:</p>
+          <p>Флаги — это настройки, которые меняют, как регулярка себя ведёт. Самые нужные:</p>
           <ul>
-            <li><code>g</code> — глобальный поиск всех совпадений;</li>
-            <li><code>i</code> — без учёта регистра;</li>
-            <li><code>m</code> — многострочный режим (<code>^</code> и <code>$</code> на каждой строке);</li>
-            <li><code>s</code> — точка соответствует переводу строки;</li>
-            <li><code>u</code> — Unicode; <code>y</code> — «липкий» поиск.</li>
+            <li><code>g</code> — искать все совпадения, а не только первое;</li>
+            <li><code>i</code> — не обращать внимания на регистр;</li>
+            <li><code>m</code> — многострочный режим (тогда <code>^</code> и <code>$</code> работают на каждой строке);</li>
+            <li><code>s</code> — точка ловит и перевод строки;</li>
+            <li><code>u</code> — режим Unicode, <code>y</code> — «липкий» поиск ровно с текущей позиции.</li>
           </ul>
         </div>
       </details>
@@ -492,6 +603,18 @@ async function run() {
 run();</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 10</summary>
+        <div class="answer">
+          <ul>
+            <li><b>static</b> — метод или свойство класса без экземпляра.</li>
+            <li><b>Флаг regex</b> — модификатор после <code>/</code> (<code>g</code>, <code>i</code>, <code>m</code>).</li>
+            <li><b>g</b> — глобальный поиск всех совпадений.</li>
+            <li><b>i</b> — регистронезависимый поиск.</li>
+            <li><b>new Promise</b> — создание промиса с <code>resolve</code>/<code>reject</code>.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-11">
@@ -499,7 +622,7 @@ run();</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое обработка исключений? Опишите конструкцию try/catch.</summary>
         <div class="answer">
-          <p>Обработка исключений — механизм перехвата ошибок, чтобы программа не аварийно завершалась. Код помещается в <code>try</code>; при ошибке управление переходит в <code>catch(error)</code>; блок <code>finally</code> выполняется всегда (например, для очистки ресурсов). Ошибку можно выбросить через <code>throw</code>.</p>
+          <p>Обработка исключений перехватывает ошибки, чтобы программа не завершалась аварийно. Код помещается в <code>try</code>; при ошибке управление переходит в <code>catch(error)</code>; блок <code>finally</code> выполняется всегда (например, для очистки ресурсов). Ошибку можно выбросить через <code>throw</code>.</p>
 <pre><code>try {
   throw new Error('Что-то пошло не так');
 } catch (e) {
@@ -513,13 +636,13 @@ run();</code></pre>
         <summary><span class="tag">Теория 2</span>Какие методы строк используются для работы с регулярными выражениями?</summary>
         <div class="answer">
           <ul>
-            <li><code>match(regex)</code> — совпадения (с флагом <code>g</code> — массив совпадений);</li>
-            <li><code>matchAll(regex)</code> — итератор всех совпадений с группами;</li>
-            <li><code>replace(regex, repl)</code> / <code>replaceAll</code> — замена;</li>
-            <li><code>search(regex)</code> — индекс первого совпадения;</li>
-            <li><code>split(regex)</code> — разбиение строки.</li>
+            <li><code>match(regex)</code> — находит совпадения (с флагом <code>g</code> вернёт массив);</li>
+            <li><code>matchAll(regex)</code> — выдаёт итератор по всем совпадениям вместе с группами;</li>
+            <li><code>replace(regex, repl)</code> / <code>replaceAll</code> — заменяет найденное;</li>
+            <li><code>search(regex)</code> — возвращает индекс первого совпадения;</li>
+            <li><code>split(regex)</code> — режет строку по шаблону.</li>
           </ul>
-          <p>У самого регулярного выражения есть <code>test()</code> и <code>exec()</code>.</p>
+          <p>А у самой регулярки есть <code>test()</code> (проверить) и <code>exec()</code> (найти первое).</p>
         </div>
       </details>
       <details class="qa">
@@ -531,6 +654,19 @@ run();</code></pre>
   .then(n =&gt; console.log(n)); // 13</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 11</summary>
+        <div class="answer">
+          <ul>
+            <li><b>try/catch</b> — конструкция перехвата исключений.</li>
+            <li><b>finally</b> — блок, выполняемый всегда.</li>
+            <li><b>throw</b> — оператор выброса ошибки.</li>
+            <li><b>String.match</b> — поиск совпадений по регулярному выражению.</li>
+            <li><b>String.replace</b> — замена по регулярному выражению.</li>
+            <li><b>RegExp.test</b> — проверка наличия совпадения.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-12">
@@ -538,21 +674,21 @@ run();</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>В чём особенность однопоточности JavaScript?</summary>
         <div class="answer">
-          <p>JavaScript выполняется в одном главном потоке с одним стеком вызовов, поэтому в каждый момент выполняется только одна инструкция. Асинхронность достигается благодаря Event Loop и очередям задач, а не параллельному выполнению кода.</p>
-          <p>Долгие синхронные операции блокируют интерфейс (в браузере) или обработку запросов (в Node), поэтому тяжёлые задачи выносят в Web Workers / <code>worker_threads</code>.</p>
+          <p>JavaScript крутится в одном главном потоке с одним стеком вызовов, так что в каждый момент выполняется ровно одна инструкция. Асинхронность тут — не про параллельность, а про Event Loop и очереди задач.</p>
+          <p>Из-за этого долгая синхронная операция вешает интерфейс (в браузере) или обработку запросов (в Node). Поэтому тяжёлое стараются вынести в Web Workers или <code>worker_threads</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое метасимволы? Приведите примеры.</summary>
         <div class="answer">
-          <p>Метасимволы — символы, имеющие в регулярных выражениях особое значение, а не буквальное.</p>
+          <p>Метасимволы — это символы, которые в регулярках значат не сами себя, а несут особый смысл.</p>
           <ul>
-            <li><code>.</code> — любой символ; <code>\d</code> — цифра; <code>\w</code> — буква/цифра/_; <code>\s</code> — пробельный символ;</li>
-            <li><code>^</code> <code>$</code> — якоря начала и конца;</li>
-            <li><code>* + ? {n}</code> — квантификаторы;</li>
-            <li><code>[ ]</code> — класс, <code>( )</code> — группа, <code>|</code> — «или», <code>\</code> — экранирование.</li>
+            <li><code>.</code> — любой символ, <code>\d</code> — цифра, <code>\w</code> — буква/цифра/_, <code>\s</code> — пробельный символ;</li>
+            <li><code>^</code> и <code>$</code> — якоря начала и конца;</li>
+            <li><code>* + ? {n}</code> — квантификаторы, то есть «сколько раз»;</li>
+            <li><code>[ ]</code> — класс символов, <code>( )</code> — группа, <code>|</code> — «или», <code>\</code> — экранирование.</li>
           </ul>
-          <p>Пример: <code>/\d+\.\d+/</code> — число с десятичной точкой.</p>
+          <p>Например, <code>/\d+\.\d+/</code> найдёт число с десятичной точкой вроде <code>3.14</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -565,6 +701,19 @@ run();</code></pre>
           <p>Строка «Обработано: Исходные данные» содержит 27 символов.</p>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 12</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Однопоточность</b> — JS выполняет код в одном потоке.</li>
+            <li><b>Event Loop</b> — механизм обработки очередей задач.</li>
+            <li><b>Метасимвол</b> — символ regex с особым значением.</li>
+            <li><b>\d</b> — любая цифра.</li>
+            <li><b>\w</b> — буква, цифра или подчёркивание.</li>
+            <li><b>\s</b> — пробельный символ.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-13">
@@ -572,14 +721,14 @@ run();</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Чем отличается синхронный код от асинхронного?</summary>
         <div class="answer">
-          <p>Синхронный код выполняется последовательно: каждая операция блокирует следующие до своего завершения. Асинхронный код запускает длительную операцию (сеть, таймер, файл) и не блокирует поток — выполнение продолжается, а результат обрабатывается позже через callback, Promise или <code>await</code>.</p>
+          <p>Синхронный код идёт по порядку: пока одна операция не закончилась, следующая ждёт. Асинхронный — запускает долгую операцию (сеть, таймер, файл) и не блокирует поток: выполнение едет дальше, а результат приходит позже через callback, Promise или <code>await</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое символьные классы в регулярных выражениях?</summary>
         <div class="answer">
-          <p>Символьный класс — конструкция в квадратных скобках, задающая набор допустимых символов: <code>[abc]</code>, <code>[a-z]</code>, <code>[0-9]</code>. <code>[^abc]</code> — любой символ, кроме указанных.</p>
-          <p>Есть сокращения: <code>\d</code> (цифра), <code>\w</code> (буква/цифра/_), <code>\s</code> (пробел) и отрицания <code>\D</code>, <code>\W</code>, <code>\S</code>.</p>
+          <p>Символьный класс — это квадратные скобки, внутри которых перечисляем, какие символы подходят: <code>[abc]</code>, <code>[a-z]</code>, <code>[0-9]</code>. А <code>[^abc]</code> значит «любой, кроме этих».</p>
+          <p>Есть и короткие записи: <code>\d</code> — цифра, <code>\w</code> — буква/цифра/_, <code>\s</code> — пробел, плюс их отрицания <code>\D</code>, <code>\W</code>, <code>\S</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -604,6 +753,19 @@ simulateDelay(-1, 'OK')
   .catch(err =&gt; console.log(err.message)); // Некорректная задержка</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 13</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Синхронный код</b> — выполняется последовательно, блокируя поток.</li>
+            <li><b>Асинхронный код</b> — не блокирует поток, результат приходит позже.</li>
+            <li><b>Символьный класс</b> — набор символов в <code>[ ]</code>.</li>
+            <li><b>[abc]</b> — любой из символов a, b, c.</li>
+            <li><b>[^abc]</b> — любой символ, кроме a, b, c.</li>
+            <li><b>reject</b> — перевод промиса в состояние ошибки.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-14">
@@ -611,19 +773,19 @@ simulateDelay(-1, 'OK')
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое Call Stack (стек вызовов)?</summary>
         <div class="answer">
-          <p>Call Stack — структура LIFO, в которой хранятся контексты выполняющихся функций. При вызове функция помещается на вершину стека, при завершении — снимается. Синхронный код выполняется именно в стеке.</p>
-          <p>При бесконечной рекурсии стек переполняется: <code>RangeError: Maximum call stack size exceeded</code>.</p>
+          <p>Call Stack — структура LIFO с контекстами выполняющихся функций. При вызове функция добавляется на вершину стека, при завершении — снимается. Синхронный код выполняется именно в стеке.</p>
+          <p>Если уйти в бесконечную рекурсию, стек переполнится и вы получите <code>RangeError: Maximum call stack size exceeded</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое квантификаторы? Назовите основные виды.</summary>
         <div class="answer">
-          <p>Квантификаторы задают количество повторений предыдущего символа или группы:</p>
+          <p>Квантификаторы отвечают на вопрос «сколько раз повторять» предыдущий символ или группу:</p>
           <ul>
-            <li><code>*</code> — 0 и более; <code>+</code> — 1 и более; <code>?</code> — 0 или 1;</li>
-            <li><code>{n}</code> — ровно n; <code>{n,}</code> — n и более; <code>{n,m}</code> — от n до m.</li>
+            <li><code>*</code> — 0 и больше, <code>+</code> — 1 и больше, <code>?</code> — 0 или 1;</li>
+            <li><code>{n}</code> — ровно n раз, <code>{n,}</code> — не меньше n, <code>{n,m}</code> — от n до m.</li>
           </ul>
-          <p>По умолчанию они «жадные»; добавление <code>?</code> (<code>*?</code>, <code>+?</code>, <code>{n,m}?</code>) делает их «ленивыми».</p>
+          <p>По умолчанию они «жадные» — хватают максимум. Если добавить <code>?</code> (<code>*?</code>, <code>+?</code>, <code>{n,m}?</code>), станут «ленивыми» и возьмут минимум.</p>
         </div>
       </details>
       <details class="qa">
@@ -644,6 +806,19 @@ loadData()
   .catch(err =&gt; console.log(err.message));</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 14</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Call Stack</b> — стек вызовов функций.</li>
+            <li><b>Квантификатор</b> — задаёт число повторений.</li>
+            <li><b>*</b> — ноль или более повторений.</li>
+            <li><b>+</b> — одно или более повторений.</li>
+            <li><b>?</b> — ноль или одно повторение.</li>
+            <li><b>{n,m}</b> — от n до m повторений.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-15">
@@ -651,14 +826,14 @@ loadData()
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое Event Loop?</summary>
         <div class="answer">
-          <p>Event Loop — механизм, который постоянно проверяет, пуст ли Call Stack, и если да — берёт задачи из очередей и помещает их в стек. Он обеспечивает неблокирующую асинхронность в однопоточном JavaScript.</p>
+          <p>Event Loop — это «диспетчер», который крутится в цикле: смотрит, пуст ли Call Stack, и если да — достаёт задачу из очереди и кладёт её в стек. Именно он даёт неблокирующую асинхронность в однопоточном JavaScript.</p>
           <p>Порядок: сначала выполняются все микротаски (Promise, <code>queueMicrotask</code>), затем одна макротаска (<code>setTimeout</code>, события, I/O), после чего цикл повторяется.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое якоря ^ и $ в регулярных выражениях?</summary>
         <div class="answer">
-          <p><code>^</code> обозначает начало строки, <code>$</code> — конец строки. Они не являются символами и не «съедают» текст, а задают позицию совпадения.</p>
+          <p><code>^</code> — это начало строки, <code>$</code> — конец. Сами они ничего не «съедают», а просто задают позицию, в которой должно начаться или закончиться совпадение.</p>
           <p>Пример: <code>/^\d+$/</code> — строка состоит только из цифр. С флагом <code>m</code> якоря работают для каждой строки многострочного текста.</p>
         </div>
       </details>
@@ -689,6 +864,18 @@ loadData()
 &lt;/script&gt;</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 15</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Event Loop</b> — цикл, выбирающий задачи из очередей.</li>
+            <li><b>Якорь</b> — позиция в строке для regex.</li>
+            <li><b>^</b> — начало строки.</li>
+            <li><b>$</b> — конец строки.</li>
+            <li><b>setInterval</b> — повторяет функцию через интервал.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-16">
@@ -696,19 +883,19 @@ loadData()
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Чем отличаются макротаски от микротаск?</summary>
         <div class="answer">
-          <p><b>Макротаски</b> — <code>setTimeout</code>/<code>setInterval</code>, события, I/O, загрузка скриптов. <b>Микротаски</b> — обработчики Promise (<code>.then</code>), <code>queueMicrotask</code>, <code>MutationObserver</code>.</p>
-          <p>После каждой макротаски Event Loop полностью опустошает очередь микротаск. Поэтому промисы выполняются раньше следующего <code>setTimeout</code> даже с задержкой 0 мс.</p>
+          <p><b>Макротаски</b> — это <code>setTimeout</code>/<code>setInterval</code>, события, I/O, загрузка скриптов. <b>Микротаски</b> — обработчики Promise (<code>.then</code>), <code>queueMicrotask</code>, <code>MutationObserver</code>.</p>
+          <p>Разница в приоритете: после каждой макротаски Event Loop сначала полностью вычищает очередь микротаск. Поэтому промисы срабатывают раньше следующего <code>setTimeout</code> — даже с задержкой 0 мс.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое группы в регулярных выражениях?</summary>
         <div class="answer">
-          <p>Группа — часть шаблона в круглых скобках. Она позволяет применить квантификатор к последовательности символов и извлечь подсовпадение.</p>
+          <p>Группа — это кусок шаблона в круглых скобках. С её помощью можно и квантификатор навесить на целую последовательность, и вытащить нужный кусочек совпадения отдельно.</p>
           <ul>
-            <li><code>(...)</code> — захватывающая группа (доступ через <code>match[1]</code>, <code>$1</code> в replace);</li>
-            <li><code>(?:...)</code> — незахватывающая; <code>(?&lt;name&gt;...)</code> — именованная (<code>groups.name</code>).</li>
+            <li><code>(...)</code> — захватывающая: значение потом достаём через <code>match[1]</code> или <code>$1</code> в replace;</li>
+            <li><code>(?:...)</code> — незахватывающая, просто группирует; <code>(?&lt;name&gt;...)</code> — именованная (доступ через <code>groups.name</code>).</li>
           </ul>
-          <p>Пример: <code>/(\d{3})-(\d{2})/</code>.</p>
+          <p>Например, <code>/(\d{3})-(\d{2})/</code> разложит «123-45» на две группы.</p>
         </div>
       </details>
       <details class="qa">
@@ -733,6 +920,19 @@ loadData()
 &lt;/script&gt;</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 16</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Макротаска</b> — задача из очереди (<code>setTimeout</code>, события).</li>
+            <li><b>Микротаска</b> — приоритетная задача (<code>Promise.then</code>).</li>
+            <li><b>Группа</b> — часть regex в <code>( )</code>.</li>
+            <li><b>Захватывающая группа</b> — сохраняет совпадение для <code>$1</code>.</li>
+            <li><b>(?:...)</b> — незахватывающая группа.</li>
+            <li><b>clearInterval</b> — останавливает интервальный таймер.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-17">
@@ -740,8 +940,8 @@ loadData()
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что делает setTimeout? Приведите пример синтаксиса.</summary>
         <div class="answer">
-          <p><code>setTimeout</code> один раз вызывает функцию через заданную задержку в миллисекундах и возвращает числовой id, который можно передать в <code>clearTimeout</code> для отмены.</p>
-          <p>Синтаксис: <code>setTimeout(callback, delay, ...args)</code>. Задержка не гарантирует точное время срабатывания.</p>
+          <p><code>setTimeout</code> один раз вызывает функцию спустя указанную задержку в миллисекундах. Возвращает числовой id — его можно скормить <code>clearTimeout</code>, если передумали и хотите отменить.</p>
+          <p>Синтаксис: <code>setTimeout(callback, delay, ...args)</code>. Важно помнить: задержка — это минимум, а не точное время срабатывания.</p>
 <pre><code>const id = setTimeout(() =&gt; console.log('Прошла 1 с'), 1000);
 clearTimeout(id); // отмена</code></pre>
         </div>
@@ -749,8 +949,8 @@ clearTimeout(id); // отмена</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое глобальный объект window?</summary>
         <div class="answer">
-          <p><code>window</code> — глобальный объект браузера, представляющий окно/вкладку. Он содержит <code>document</code>, <code>location</code>, <code>history</code>, <code>navigator</code>, <code>localStorage</code>, таймеры, <code>fetch</code>, <code>alert</code> и другие возможности.</p>
-          <p>Глобальные переменные и функции доступны как свойства <code>window</code> (префикс можно опускать). В Node.js аналог — <code>global</code>/<code>globalThis</code>.</p>
+          <p><code>window</code> — это глобальный объект браузера, который олицетворяет окно или вкладку. Внутри него живёт всё нужное: <code>document</code>, <code>location</code>, <code>history</code>, <code>navigator</code>, <code>localStorage</code>, таймеры, <code>fetch</code>, <code>alert</code> и многое другое.</p>
+          <p>Глобальные переменные и функции — это на самом деле свойства <code>window</code>, так что префикс обычно опускают. В Node.js роль такого объекта играет <code>global</code>/<code>globalThis</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -775,6 +975,18 @@ clearTimeout(id); // отмена</code></pre>
 &lt;/script&gt;</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 17</summary>
+        <div class="answer">
+          <ul>
+            <li><b>setTimeout</b> — один вызов функции через задержку.</li>
+            <li><b>Глобальный объект</b> — объект с глобальными переменными и функциями.</li>
+            <li><b>window</b> — глобальный объект браузера.</li>
+            <li><b>globalThis</b> — универсальная ссылка на глобальный объект.</li>
+            <li><b>Рекурсивный setTimeout</b> — повторный вызов для цикла с задержкой.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-18">
@@ -782,8 +994,8 @@ clearTimeout(id); // отмена</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что делает setInterval? Чем он отличается от setTimeout?</summary>
         <div class="answer">
-          <p><code>setInterval</code> многократно вызывает функцию через равные интервалы и возвращает id для остановки через <code>clearInterval</code>.</p>
-          <p>Отличие: <code>setTimeout</code> выполняет функцию <b>один раз</b>, а <code>setInterval</code> — <b>повторяет</b>, пока его не остановят.</p>
+          <p><code>setInterval</code> вызывает функцию снова и снова через равные промежутки времени. Возвращает id, который потом передают в <code>clearInterval</code>, чтобы остановить «вечный двигатель».</p>
+          <p>Разница простая: <code>setTimeout</code> срабатывает <b>один раз</b>, а <code>setInterval</code> — <b>повторяет</b>, пока его не остановишь.</p>
 <pre><code>const id = setInterval(() =&gt; console.log('тик'), 1000);
 clearInterval(id);</code></pre>
         </div>
@@ -791,7 +1003,7 @@ clearInterval(id);</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое DOM-дерево? Из каких типов узлов оно состоит?</summary>
         <div class="answer">
-          <p>DOM-дерево — иерархическое представление HTML-документа в виде дерева узлов. Корень — <code>document</code>, далее элементы вложены друг в друга.</p>
+          <p>DOM-дерево — это HTML-страница, разложенная в виде дерева узлов. Корень — <code>document</code>, а дальше элементы вложены друг в друга, как ветки.</p>
           <p>Основные типы узлов: Document (9), Element (1), Text (3), Comment (8), DocumentType (10), Attr (2).</p>
         </div>
       </details>
@@ -817,6 +1029,18 @@ clearInterval(id);</code></pre>
 &lt;/script&gt;</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 18</summary>
+        <div class="answer">
+          <ul>
+            <li><b>setInterval</b> — повтор функции с интервалом.</li>
+            <li><b>DOM</b> — объектная модель документа.</li>
+            <li><b>Узел</b> (<code>node</code>) — элемент дерева DOM.</li>
+            <li><b>document</b> — корневой объект DOM.</li>
+            <li><b>clearInterval</b> — остановка интервального таймера.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-19">
@@ -824,15 +1048,15 @@ clearInterval(id);</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое Promise? Какие состояния он имеет?</summary>
         <div class="answer">
-          <p>Promise — объект, представляющий результат асинхронной операции. Он имеет три состояния: <b>pending</b> (ожидание), <b>fulfilled</b> (успешно выполнено) и <b>rejected</b> (ошибка).</p>
-          <p>Из pending промис переходит в fulfilled или rejected, и обратно уже не меняется. Результат обрабатывается через <code>then</code>, <code>catch</code>, <code>finally</code> или <code>await</code>.</p>
+          <p>Promise — это объект-«обещание» результата асинхронной операции. У него три состояния: <b>pending</b> (ждём), <b>fulfilled</b> (успешно) и <b>rejected</b> (ошибка).</p>
+          <p>Из pending он уходит либо в fulfilled, либо в rejected — и обратно уже не повернуть. Результат забирают через <code>then</code>, <code>catch</code>, <code>finally</code> или <code>await</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое DOM-элементы и текстовые узлы?</summary>
         <div class="answer">
-          <p><b>DOM-элемент</b> — узел, соответствующий HTML-тегу (<code>nodeType === 1</code>): у него есть <code>tagName</code>, атрибуты и дочерние узлы.</p>
-          <p><b>Текстовый узел</b> (<code>nodeType === 3</code>) содержит текст внутри элемента без тегов; его значение — <code>nodeValue</code> / <code>data</code>. Пробелы и переносы строки тоже создают текстовые узлы.</p>
+          <p><b>DOM-элемент</b> — это узел, который соответствует HTML-тегу (<code>nodeType === 1</code>). У него есть <code>tagName</code>, атрибуты и дочерние узлы.</p>
+          <p><b>Текстовый узел</b> (<code>nodeType === 3</code>) содержит текст внутри элемента без тегов; его значение — <code>nodeValue</code> или <code>data</code>. Пробелы и переносы строки тоже создают текстовые узлы.</p>
         </div>
       </details>
       <details class="qa">
@@ -847,6 +1071,18 @@ console.log('4 — sync');
           <p>Синхронный код выполняется первым. Таймеры попадают в очередь и срабатывают только после освобождения стека; 0 мс — раньше 1000 мс.</p>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 19</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Promise</b> — объект результата асинхронной операции.</li>
+            <li><b>Состояния Promise</b> — pending, fulfilled, rejected.</li>
+            <li><b>resolve/reject</b> — функции завершения промиса.</li>
+            <li><b>DOM-элемент</b> — узел-тег (<code>Element</code>).</li>
+            <li><b>Текстовый узел</b> — узел с текстом (<code>Text</code>).</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-20">
@@ -854,15 +1090,15 @@ console.log('4 — sync');
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое цепочка промисов (.then/.catch)?</summary>
         <div class="answer">
-          <p>Цепочка промисов — последовательные вызовы <code>.then()</code>, где каждый обработчик возвращает значение или новый промис, а результат передаётся следующему <code>.then()</code>. Ошибки автоматически пробрасываются до ближайшего <code>.catch()</code>.</p>
-          <p>Это позволяет выстроить асинхронные операции последовательно и без глубокой вложенности callback-функций.</p>
+          <p>Цепочка промисов — последовательные вызовы <code>.then()</code>: каждый обработчик возвращает значение или новый промис, и результат передаётся следующему. Ошибки автоматически пробрасываются до ближайшего <code>.catch()</code>.</p>
+          <p>Так асинхронные шаги выстраиваются в понятную цепочку, без вложенных callback-пирамид.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Как осуществляется навигация по DOM? Основные свойства.</summary>
         <div class="answer">
-          <p>Переход между узлами (включая текстовые): <code>parentNode</code>, <code>childNodes</code>, <code>firstChild</code>, <code>lastChild</code>, <code>previousSibling</code>, <code>nextSibling</code>.</p>
-          <p>Только по элементам: <code>parentElement</code>, <code>children</code>, <code>firstElementChild</code>, <code>lastElementChild</code>, <code>previousElementSibling</code>, <code>nextElementSibling</code>.</p>
+          <p>Ходить по узлам (с текстовыми тоже) можно через <code>parentNode</code>, <code>childNodes</code>, <code>firstChild</code>, <code>lastChild</code>, <code>previousSibling</code>, <code>nextSibling</code>.</p>
+          <p>Если нужны только элементы, не отвлекаясь на текст и комментарии, берём <code>parentElement</code>, <code>children</code>, <code>firstElementChild</code>, <code>lastElementChild</code>, <code>previousElementSibling</code>, <code>nextElementSibling</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -874,6 +1110,19 @@ console.log('Конец синхронного кода');</code></pre>
           <p><code>setTimeout</code> с задержкой 0 не выполняется сразу: его callback ставится в очередь макротаск и запускается Event Loop только после того, как Call Stack опустеет. Поэтому асинхронный вывод появляется позже синхронного.</p>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 20</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Цепочка промисов</b> — последовательные <code>then</code>, возвращающие новые промисы.</li>
+            <li><b>then</b> — обработчик успеха.</li>
+            <li><b>catch</b> — обработчик ошибки.</li>
+            <li><b>parentNode</b> — родительский узел.</li>
+            <li><b>children</b> — дочерние элементы.</li>
+            <li><b>console.trace</b> — вывод стека вызовов.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-21">
@@ -881,22 +1130,22 @@ console.log('Конец синхронного кода');</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое async/await? Зачем они нужны?</summary>
         <div class="answer">
-          <p><code>async/await</code> — синтаксис для работы с промисами, позволяющий писать асинхронный код в синхронном стиле. <code>async</code> делает функцию возвращающей Promise, <code>await</code> приостанавливает выполнение до разрешения промиса и возвращает результат (или бросает ошибку).</p>
-          <p>Это упрощает чтение кода и обработку ошибок через обычный <code>try/catch</code>.</p>
+          <p><code>async/await</code> — это удобная обёртка над промисами, которая даёт писать асинхронный код так, будто он синхронный. <code>async</code> заставляет функцию возвращать Promise, а <code>await</code> приостанавливает выполнение, пока промис не разрешится, и отдаёт результат (или бросает ошибку).</p>
+          <p>В итоге код легче читается, а ошибки ловятся обычным <code>try/catch</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Назовите методы поиска элементов в DOM.</summary>
         <div class="answer">
           <ul>
-            <li><code>getElementById(id)</code> — по id;</li>
+            <li><code>getElementById(id)</code> — по уникальному id;</li>
             <li><code>getElementsByClassName(name)</code> — по классу;</li>
             <li><code>getElementsByTagName(tag)</code> — по тегу;</li>
             <li><code>getElementsByName(name)</code> — по атрибуту name;</li>
-            <li><code>querySelector(css)</code> — первый по CSS-селектору;</li>
-            <li><code>querySelectorAll(css)</code> — все по CSS-селектору.</li>
+            <li><code>querySelector(css)</code> — первый элемент по CSS-селектору;</li>
+            <li><code>querySelectorAll(css)</code> — все элементы по CSS-селектору.</li>
           </ul>
-          <p>Также есть <code>closest()</code> и <code>matches()</code>.</p>
+          <p>Плюс пригодятся <code>closest()</code> (подняться к родителю по селектору) и <code>matches()</code> (проверить, подходит ли элемент под селектор).</p>
         </div>
       </details>
       <details class="qa">
@@ -922,6 +1171,18 @@ processOrder(5);
 processOrder(-1);</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 21</summary>
+        <div class="answer">
+          <ul>
+            <li><b>async</b> — объявление асинхронной функции (возвращает Promise).</li>
+            <li><b>await</b> — ожидание промиса внутри <code>async</code>.</li>
+            <li><b>querySelector</b> — первый элемент по CSS-селектору.</li>
+            <li><b>getElementById</b> — поиск элемента по <code>id</code>.</li>
+            <li><b>try/catch/finally</b> — обработка исключений.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-22">
@@ -929,8 +1190,8 @@ processOrder(-1);</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Как async-функция возвращает значения?</summary>
         <div class="answer">
-          <p>Любая <code>async</code>-функция всегда возвращает Promise. Если вернуть обычное значение — промис разрешается им; если вернуть промис — он «разворачивается» (ожидается его результат); если выбросить ошибку — промис отклоняется.</p>
-          <p>Получить значение можно через <code>await</code> или <code>.then()</code>.</p>
+          <p>Любая <code>async</code>-функция всё равно вернёт Promise. Вернули обычное значение — промис разрешится им; вернули промис — он «развернётся» до своего результата; выбросили ошибку — промис отклонится.</p>
+          <p>Достать значение можно через <code>await</code> или <code>.then()</code>.</p>
 <pre><code>async function f() { return 42; }
 f().then(v =&gt; console.log(v)); // 42</code></pre>
         </div>
@@ -938,9 +1199,9 @@ f().then(v =&gt; console.log(v)); // 42</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>В чём разница между HTMLCollection и NodeList?</summary>
         <div class="answer">
-          <p><b>HTMLCollection</b> — «живая» коллекция элементов (обновляется при изменении DOM), содержит только элементы, методы <code>item()</code>/<code>namedItem()</code>.</p>
-          <p><b>NodeList</b> — может быть статической (<code>querySelectorAll</code>) или живой (<code>childNodes</code>), содержит любые узлы (текст, комментарии), поддерживает <code>forEach</code>.</p>
-          <p>Обе не являются массивами; преобразуются через <code>Array.from()</code>.</p>
+          <p><b>HTMLCollection</b> — «живая» коллекция: она сама обновляется, когда меняется DOM. Внутри только элементы, а методы — <code>item()</code> и <code>namedItem()</code>.</p>
+          <p><b>NodeList</b> — может быть статической (<code>querySelectorAll</code>) или живой (<code>childNodes</code>), хранит любые узлы (и текст, и комментарии) и умеет <code>forEach</code>.</p>
+          <p>Ни та, ни другая не массив. Если нужен именно массив — <code>Array.from()</code> в помощь.</p>
         </div>
       </details>
       <details class="qa">
@@ -967,6 +1228,18 @@ calculateSquareRoot(-4);
 calculateSquareRoot('abc');</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 22</summary>
+        <div class="answer">
+          <ul>
+            <li><b>async-функция</b> — всегда возвращает Promise.</li>
+            <li><b>Promise.then</b> — получает значение из промиса.</li>
+            <li><b>HTMLCollection</b> — живая коллекция элементов.</li>
+            <li><b>NodeList</b> — коллекция узлов (статическая или живая).</li>
+            <li><b>Живая коллекция</b> — обновляется при изменении DOM.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-23">
@@ -974,8 +1247,8 @@ calculateSquareRoot('abc');</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Как обрабатывать ошибки в async-функции?</summary>
         <div class="answer">
-          <p>Ошибки в <code>async</code>-функции обрабатывают через <code>try/catch</code> вокруг <code>await</code> или через <code>.catch()</code> на возвращаемом промисе. Блок <code>finally</code> выполняет очистку в любом случае.</p>
-          <p>Если ошибку не обработать, возникает необработанное отклонение промиса (unhandled rejection).</p>
+          <p>Ошибки в <code>async</code>-функции ловят так же, как обычно: <code>try/catch</code> вокруг <code>await</code> или <code>.catch()</code> на возвращаемом промисе. Блок <code>finally</code> выполняет очистку в любом случае.</p>
+          <p>Если ошибку нигде не поймать, получим unhandled rejection — необработанное отклонение промиса.</p>
 <pre><code>try {
   const data = await load();
 } catch (err) {
@@ -986,7 +1259,7 @@ calculateSquareRoot('abc');</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Как создать новый элемент в DOM и добавить его на страницу?</summary>
         <div class="answer">
-          <p>Создать через <code>document.createElement('div')</code>, задать содержимое/атрибуты, затем вставить в существующий узел через <code>appendChild()</code> или <code>append()</code> (а также <code>insertBefore()</code>, <code>replaceChild()</code>).</p>
+          <p>Сначала создаём элемент через <code>document.createElement('div')</code>, настраиваем содержимое и атрибуты, а потом вставляем его в нужное место: <code>appendChild()</code>, <code>append()</code>, <code>insertBefore()</code> или <code>replaceChild()</code>.</p>
 <pre><code>const li = document.createElement('li');
 li.textContent = 'Новый пункт';
 document.getElementById('list').appendChild(li);</code></pre>
@@ -1033,6 +1306,18 @@ console.log(Student.university);
 console.log(Student.isSameYear(a, b));</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 23</summary>
+        <div class="answer">
+          <ul>
+            <li><b>try/catch</b> — перехват ошибок в <code>async</code>.</li>
+            <li><b>Promise.catch</b> — обработка отклонения промиса.</li>
+            <li><b>createElement</b> — создание элемента.</li>
+            <li><b>appendChild</b> — вставка узла в конец.</li>
+            <li><b>static</b> — свойство или метод без экземпляра.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-24">
@@ -1040,20 +1325,20 @@ console.log(Student.isSameYear(a, b));</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое HTTP-запрос?</summary>
         <div class="answer">
-          <p>HTTP-запрос — сообщение, которое клиент отправляет серверу: метод, путь/URL, версия протокола, заголовки и необязательное тело.</p>
-          <p>Пример: <code>GET /index.html HTTP/1.1</code> с заголовком <code>Host</code>. Сервер отвечает статус-кодом, заголовками и телом.</p>
+          <p>HTTP-запрос — это сообщение, которое клиент шлёт серверу. В нём есть метод, путь/URL, версия протокола, заголовки и по желанию тело.</p>
+          <p>Выглядит примерно так: <code>GET /index.html HTTP/1.1</code> плюс заголовок <code>Host</code>. В ответ сервер присылает статус-код, заголовки и тело.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Методы для вставки, удаления и перемещения элементов в DOM</summary>
         <div class="answer">
           <ul>
-            <li>Вставка: <code>appendChild</code>, <code>insertBefore</code>, <code>append</code>/<code>prepend</code>, <code>before</code>/<code>after</code>, <code>insertAdjacentElement</code>/<code>insertAdjacentHTML</code>;</li>
-            <li>Замена: <code>replaceChild</code>, <code>replaceWith</code>;</li>
-            <li>Удаление: <code>remove()</code>, <code>removeChild()</code>;</li>
-            <li>Копирование: <code>cloneNode(true)</code>.</li>
+            <li>Вставить: <code>appendChild</code>, <code>insertBefore</code>, <code>append</code>/<code>prepend</code>, <code>before</code>/<code>after</code>, <code>insertAdjacentElement</code>/<code>insertAdjacentHTML</code>;</li>
+            <li>Заменить: <code>replaceChild</code>, <code>replaceWith</code>;</li>
+            <li>Удалить: <code>remove()</code>, <code>removeChild()</code>;</li>
+            <li>Скопировать: <code>cloneNode(true)</code> (с потомками).</li>
           </ul>
-          <p>Перемещение выполняется вставкой существующего узла в новое место — он автоматически удаляется из старого.</p>
+          <p>А перемещение — это просто вставка уже существующего узла в новое место: из старого он уйдёт сам.</p>
         </div>
       </details>
       <details class="qa">
@@ -1088,6 +1373,18 @@ console.log(r1.area());               // 25
 console.log(Rectangle.compare(r1, r2).area()); // 25</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 24</summary>
+        <div class="answer">
+          <ul>
+            <li><b>HTTP-запрос</b> — сообщение клиента серверу.</li>
+            <li><b>HTTP-метод</b> — действие запроса (GET, POST и др.).</li>
+            <li><b>insertBefore</b> — вставка перед узлом.</li>
+            <li><b>remove</b> — удаление узла.</li>
+            <li><b>appendChild</b> — добавление или перемещение узла в конец.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-25">
@@ -1095,15 +1392,15 @@ console.log(Rectangle.compare(r1, r2).area()); // 25</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое клиент-серверная архитектура в HTTP?</summary>
         <div class="answer">
-          <p>Клиент (браузер или приложение) инициирует запрос, сервер его обрабатывает, при необходимости обращается к данным и возвращает ответ. Клиент и сервер разделены и общаются по сети.</p>
-          <p>Один сервер обслуживает множество клиентов; каждый запрос содержит всю нужную информацию.</p>
+          <p>Клиент (браузер или приложение) шлёт запрос, сервер его обрабатывает, при необходимости обращается к данным и возвращает ответ. Стороны разделены и общаются по сети.</p>
+          <p>Один сервер обслуживает кучу клиентов, а каждый запрос несёт в себе всю информацию, нужную для ответа.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое атрибуты и свойства DOM-элементов?</summary>
         <div class="answer">
-          <p><b>Атрибуты</b> — то, что записано в HTML (<code>href</code>, <code>value</code>, <code>data-*</code>); доступ: <code>getAttribute</code>, <code>setAttribute</code>, <code>removeAttribute</code>, <code>hasAttribute</code>.</p>
-          <p><b>Свойства</b> — поля DOM-объекта: <code>element.href</code>, <code>element.value</code>, <code>element.className</code>. Обычно синхронизированы, но не всегда: например, <code>input.value</code> и атрибут <code>value</code>, <code>checkbox.checked</code>.</p>
+          <p><b>Атрибуты</b> — это то, что реально написано в HTML (<code>href</code>, <code>value</code>, <code>data-*</code>). Работаем с ними через <code>getAttribute</code>, <code>setAttribute</code>, <code>removeAttribute</code> и <code>hasAttribute</code>.</p>
+          <p><b>Свойства</b> — поля DOM-объекта: <code>element.href</code>, <code>element.value</code>, <code>element.className</code>. Обычно они синхронизированы с атрибутами, но не всегда: например, <code>input.value</code> и атрибут <code>value</code>, <code>checkbox.checked</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -1144,6 +1441,18 @@ try { a2.balance = 0; }
 catch (e) { console.log(e.message); }</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 25</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Клиент-серверная архитектура</b> — разделение на клиента и сервер.</li>
+            <li><b>Атрибут</b> — значение в HTML-разметке.</li>
+            <li><b>Свойство</b> — значение в DOM-объекте.</li>
+            <li><b>getAttribute</b> — чтение HTML-атрибута.</li>
+            <li><b>Приватное поле</b> (<code>#</code>) — инкапсуляция состояния.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-26">
@@ -1151,15 +1460,15 @@ catch (e) { console.log(e.message); }</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что означает stateless-природа HTTP?</summary>
         <div class="answer">
-          <p>HTTP не хранит состояние между запросами: каждый запрос независим и должен содержать всю необходимую информацию (заголовки, cookie, токен). Сервер не помнит предыдущие обращения автоматически.</p>
-          <p>Состояние сохраняют отдельно — на клиенте (cookie) или на сервере (сессии, БД).</p>
+          <p>HTTP — «без памяти»: каждый запрос независим и обязан нести всё нужное с собой (заголовки, cookie, токен). Сервер сам по себе не помнит, что там было в прошлый раз.</p>
+          <p>Поэтому состояние хранят отдельно — на клиенте (cookie) или на сервере (сессии, база данных).</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Как работать с классами элементов? Чем className отличается от classList?</summary>
         <div class="answer">
-          <p><code>className</code> — строка со всеми классами через пробел; при записи <b>перезаписывает</b> все классы.</p>
-          <p><code>classList</code> — объект с методами <code>add</code>, <code>remove</code>, <code>toggle</code>, <code>contains</code>, <code>replace</code> и свойством <code>value</code>. Он удобнее и безопаснее для точечного изменения классов.</p>
+          <p><code>className</code> — это обычная строка со всеми классами через пробел. Осторожно: при записи она <b>перезатирает</b> всё, что было.</p>
+          <p><code>classList</code> — объект с удобными методами <code>add</code>, <code>remove</code>, <code>toggle</code>, <code>contains</code>, <code>replace</code> и свойством <code>value</code>. Для точечных изменений он и удобнее, и безопаснее.</p>
 <pre><code>el.classList.add('active');
 el.classList.toggle('hidden');</code></pre>
         </div>
@@ -1198,6 +1507,18 @@ try { u2.age = 200; }
 catch (e) { console.log(e.message); }</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 26</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Stateless</b> — сервер не хранит состояние между запросами.</li>
+            <li><b>className</b> — строка классов элемента.</li>
+            <li><b>classList</b> — объект-список классов (<code>add</code>, <code>remove</code>, <code>toggle</code>).</li>
+            <li><b>Сеттер с проверкой</b> — валидация значения при записи.</li>
+            <li><b>Cookie/сессия</b> — способ хранить состояние между запросами.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-27">
@@ -1205,19 +1526,19 @@ catch (e) { console.log(e.message); }</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Из каких частей состоит HTTP-сообщение?</summary>
         <div class="answer">
-          <p>Сообщение состоит из: стартовой строки (для запроса — метод, путь, версия; для ответа — версия, статус, причина), заголовков (<code>Key: value</code>), пустой строки и необязательного тела.</p>
-          <p>Пример запроса: <code>POST /api/users HTTP/1.1</code>, затем <code>Content-Type: application/json</code> и тело с JSON.</p>
+          <p>HTTP-сообщение собрано из четырёх частей: стартовая строка (у запроса — метод, путь, версия; у ответа — версия, статус и причина), заголовки в виде <code>Key: value</code>, пустая строка-разделитель и необязательное тело.</p>
+          <p>Например: <code>POST /api/users HTTP/1.1</code>, затем <code>Content-Type: application/json</code> и тело с JSON.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Способы назначения обработчиков событий</summary>
         <div class="answer">
           <ol>
-            <li>HTML-атрибут: <code>&lt;button onclick="..."&gt;</code>;</li>
-            <li>Свойство DOM: <code>el.onclick = function(){};</code>;</li>
-            <li><code>addEventListener('click', handler, options)</code> — предпочтительный способ.</li>
+            <li>Прямо в HTML: <code>&lt;button onclick="..."&gt;</code> — быстро, но грязно;</li>
+            <li>Через свойство DOM: <code>el.onclick = function(){};</code> — но такой обработчик всего один;</li>
+            <li><code>addEventListener('click', handler, options)</code> — так делать правильнее всего.</li>
           </ol>
-          <p><code>addEventListener</code> позволяет назначить несколько обработчиков, управлять фазой (<code>capture</code>) и удалением (<code>removeEventListener</code>), опцией <code>once</code>.</p>
+          <p>Почему <code>addEventListener</code> лучше: можно повесить несколько обработчиков, управлять фазой (<code>capture</code>), снимать их через <code>removeEventListener</code> и использовать опцию <code>once</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -1258,6 +1579,18 @@ console.log(c1.getInfo(), c1.mileage);
 console.log(c2.getInfo(), c2.mileage);</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 27</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Стартовая строка</b> — метод, URL и версия (запрос) или версия и статус (ответ).</li>
+            <li><b>Заголовки</b> — метаданные сообщения.</li>
+            <li><b>Тело</b> — полезная нагрузка сообщения.</li>
+            <li><b>addEventListener</b> — подписка на событие.</li>
+            <li><b>onclick</b> — свойство-обработчик клика.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-28">
@@ -1274,8 +1607,8 @@ console.log(c2.getInfo(), c2.mileage);</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Как изменить стили элемента через JavaScript?</summary>
         <div class="answer">
-          <p>Через инлайновые стили: <code>el.style.color = 'red'</code> (свойства в camelCase: <code>backgroundColor</code>), через <code>el.style.cssText</code> или <code>setAttribute('style', ...)</code>.</p>
-          <p>Для сложных и переиспользуемых стилей лучше менять CSS-классы через <code>classList</code>.</p>
+          <p>Можно менять инлайновые стили: <code>el.style.color = 'red'</code> (свойства пишутся в camelCase, например <code>backgroundColor</code>), либо разом через <code>el.style.cssText</code> или <code>setAttribute('style', ...)</code>.</p>
+          <p>А если стилей много и они переиспользуются — правильнее переключать CSS-классы через <code>classList</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -1315,6 +1648,18 @@ console.log(b1.getInfo(), b1.pages);
 console.log(b2.getInfo(), b2.pages);</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 28</summary>
+        <div class="answer">
+          <ul>
+            <li><b>fetch</b> — встроенная функция HTTP-запросов.</li>
+            <li><b>Response</b> — объект ответа.</li>
+            <li><b>Promise</b> — результат асинхронной операции.</li>
+            <li><b>element.style</b> — инлайн-стили элемента.</li>
+            <li><b>classList</b> — управление классами (стили через CSS).</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-29">
@@ -1322,15 +1667,15 @@ console.log(b2.getInfo(), b2.pages);</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое Query String? Приведите пример.</summary>
         <div class="answer">
-          <p>Query String — часть URL после знака <code>?</code>, содержащая пары <code>ключ=значение</code>, разделённые <code>&amp;</code>. Используется для передачи параметров GET-запроса.</p>
-          <p>Пример: <code>/search?q=js&amp;page=2</code>. В JavaScript разбирается через <code>new URLSearchParams(location.search)</code>.</p>
+          <p>Query String — это хвост URL после знака <code>?</code>: там сидят пары <code>ключ=значение</code>, разделённые <code>&amp;</code>. Именно так передают параметры в GET-запросах.</p>
+          <p>Пример: <code>/search?q=js&amp;page=2</code>. В JavaScript это удобно разбирать через <code>new URLSearchParams(location.search)</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое data-атрибуты? Как получить и изменить их значение?</summary>
         <div class="answer">
-          <p>data-атрибуты — пользовательские атрибуты <code>data-*</code> для хранения дополнительных данных в HTML.</p>
-          <p>Доступ: <code>element.dataset.name</code> (например, <code>data-user-id</code> → <code>dataset.userId</code>), либо <code>getAttribute</code>/<code>setAttribute</code>/<code>removeAttribute</code>.</p>
+          <p>data-атрибуты — это свои собственные атрибуты вида <code>data-*</code>, куда можно складывать любые дополнительные данные прямо в HTML.</p>
+          <p>Достаются они через <code>element.dataset.name</code> (например, <code>data-user-id</code> превращается в <code>dataset.userId</code>) либо обычными <code>getAttribute</code>/<code>setAttribute</code>/<code>removeAttribute</code>.</p>
 <pre><code>&lt;div id="u" data-id="5"&gt;&lt;/div&gt;
 u.dataset.id;        // '5'
 u.dataset.id = '7';  // изменить</code></pre>
@@ -1349,6 +1694,18 @@ const text = 'Колледж Хекслет — лучший колледж. К�
 console.log(countWord(text, 'колледж')); // 3</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 29</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Query String</b> — параметры после <code>?</code> в URL.</li>
+            <li><b>URLSearchParams</b> — API разбора и сборки параметров.</li>
+            <li><b>data-атрибут</b> — пользовательский атрибут <code>data-*</code>.</li>
+            <li><b>dataset</b> — доступ к data-атрибутам.</li>
+            <li><b>Флаг gi</b> — глобальный и регистронезависимый поиск.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm3-30">
@@ -1356,15 +1713,15 @@ console.log(countWord(text, 'колледж')); // 3</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое тело HTTP-запроса?</summary>
         <div class="answer">
-          <p>Тело запроса — необязательная часть HTTP-сообщения после заголовков, в которой передаются данные: JSON, данные формы, файл. Обычно есть у <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, и отсутствует у <code>GET</code>.</p>
-          <p>Формат определяется заголовком <code>Content-Type</code>, длина — <code>Content-Length</code>.</p>
+          <p>Тело запроса — это необязательная часть HTTP-сообщения после заголовков, где едут сами данные: JSON, форма, файл. Обычно оно есть у <code>POST</code>, <code>PUT</code>, <code>PATCH</code> и <code>DELETE</code>, а у <code>GET</code> его нет.</p>
+          <p>Формат задаёт заголовок <code>Content-Type</code>, а длину — <code>Content-Length</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое объект события? Полезные свойства и методы.</summary>
         <div class="answer">
-          <p>Объект события автоматически передаётся обработчику и описывает произошедшее событие. Свойства: <code>type</code>, <code>target</code>, <code>currentTarget</code>, <code>timeStamp</code>, <code>key</code>/<code>code</code>, <code>clientX</code>/<code>clientY</code>, <code>button</code>.</p>
-          <p>Методы: <code>preventDefault()</code> — отменить стандартное поведение, <code>stopPropagation()</code> — остановить всплытие.</p>
+          <p>Объект события приходит в обработчик сам и рассказывает, что именно случилось. Полезные свойства: <code>type</code>, <code>target</code>, <code>currentTarget</code>, <code>timeStamp</code>, <code>key</code>/<code>code</code>, <code>clientX</code>/<code>clientY</code>, <code>button</code>.</p>
+          <p>Полезные методы: <code>preventDefault()</code> — отменить стандартное поведение браузера, <code>stopPropagation()</code> — остановить всплытие.</p>
         </div>
       </details>
       <details class="qa">
@@ -1376,6 +1733,19 @@ console.log(countWord(text, 'колледж')); // 3</code></pre>
 
 console.log(containsAnna('Anna Petrova')); // true
 console.log(containsAnna('Ivan Ivanov'));  // false</code></pre>
+        </div>
+      </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 30</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Тело запроса</b> — данные, передаваемые на сервер.</li>
+            <li><b>Content-Type</b> — тип тела запроса.</li>
+            <li><b>Объект события</b> — данные о произошедшем событии.</li>
+            <li><b>event.target</b> — элемент-источник события.</li>
+            <li><b>preventDefault</b> — отмена действия по умолчанию.</li>
+            <li><b>RegExp.test</b> — проверка совпадения.</li>
+          </ul>
         </div>
       </details>
     </article>
@@ -1390,15 +1760,15 @@ console.log(containsAnna('Ivan Ivanov'));  // false</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Роль Node.js в экосистеме JavaScript и отличие от браузерной среды</summary>
         <div class="answer">
-          <p>Node.js — среда выполнения JavaScript вне браузера на движке V8. Позволяет писать серверный код на JS: работать с файлами, сетью, HTTP, базами данных.</p>
-          <p>Отличия: в браузере есть DOM, <code>window</code> и Web API в песочнице безопасности; в Node — нет DOM, но есть модули <code>fs</code>, <code>path</code>, <code>http</code>, доступ к ОС и процессу, глобальный объект <code>global</code>/<code>globalThis</code>.</p>
+          <p>Node.js — это среда, которая позволяет запускать JavaScript вне браузера, на движке V8. С ней можно писать серверный код на привычном JS: работать с файлами, сетью, HTTP, базами данных.</p>
+          <p>Отличия: в браузере есть DOM, <code>window</code> и Web API в песочнице безопасности; в Node DOM нет, но есть модули <code>fs</code>, <code>path</code>, <code>http</code>, доступ к ОС и процессу, глобальный объект <code>global</code>/<code>globalThis</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Для чего используется PostgreSQL и как подключить БД к Node.js?</summary>
         <div class="answer">
-          <p>PostgreSQL — реляционная СУБД с поддержкой SQL, транзакций ACID, внешних ключей, JSON и др. Используется для надёжного хранения структурированных данных.</p>
-          <p>Подключение: пакет <code>pg</code> (<code>Pool</code>/<code>Client</code>) со строкой подключения из <code>.env</code>, либо ORM (Prisma, Sequelize, Knex).</p>
+          <p>PostgreSQL — реляционная СУБД с поддержкой SQL, транзакций ACID, внешних ключей и JSON. Используется для надёжного хранения структурированных данных.</p>
+          <p>Подключают по-разному: через пакет <code>pg</code> (<code>Pool</code> или <code>Client</code>) со строкой подключения из <code>.env</code> либо через ORM вроде Prisma, Sequelize или Knex.</p>
 <pre><code>const { Pool } = require('pg');
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 pool.query('SELECT 1');</code></pre>
@@ -1421,6 +1791,18 @@ students
 // Вывод: Али, Иван</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 1</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Node.js</b> — среда выполнения JS вне браузера.</li>
+            <li><b>V8</b> — движок JavaScript.</li>
+            <li><b>Event Loop</b> — цикл обработки асинхронных задач.</li>
+            <li><b>PostgreSQL</b> — реляционная СУБД.</li>
+            <li><b>Array.filter</b> — новый массив по условию.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-2">
@@ -1428,13 +1810,14 @@ students
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Event Loop Node.js и обработка многих запросов в одном потоке</summary>
         <div class="answer">
-          <p>Node.js однопоточный, но ввод-вывод выполняется асинхронно через библиотеку libuv (пул потоков и средства ОС). Event Loop проходит фазы: timers, pending callbacks, idle/prepare, poll, check, close; между фазами выполняются микротаски (<code>process.nextTick</code>, промисы).</p>
+          <p>Node.js однопоточный, но ввод-вывод идёт асинхронно через libuv — там уже задействуются пул потоков и средства ОС. Event Loop проходит фазы: timers, pending callbacks, idle/prepare, poll, check, close, а между ними успевают выполниться микротаски (<code>process.nextTick</code>, промисы).</p>
           <p>Пока один запрос ожидает I/O, цикл обрабатывает другие — поэтому один поток обслуживает много соединений без блокировок.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>SQL-операции для создания, чтения, изменения и удаления данных</summary>
         <div class="answer">
+          <p>Четыре базовые операции — это и есть CRUD:</p>
           <ul>
             <li>Create — <code>INSERT INTO table (...) VALUES (...);</code></li>
             <li>Read — <code>SELECT * FROM table WHERE ...;</code></li>
@@ -1458,6 +1841,18 @@ products
 // Вывод: Клавиатура, Монитор</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 2</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Event Loop</b> — обрабатывает очереди задач в одном потоке.</li>
+            <li><b>Неблокирующий ввод-вывод</b> — операции не блокируют поток.</li>
+            <li><b>SQL</b> — язык запросов к реляционной БД.</li>
+            <li><b>CRUD</b> — Create, Read, Update, Delete.</li>
+            <li><b>SELECT</b> — выборка данных.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-3">
@@ -1465,15 +1860,15 @@ products
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Модульная система Node.js (require, module.exports), встроенные и сторонние модули</summary>
         <div class="answer">
-          <p>В CommonJS каждый файл — отдельный модуль. <code>require()</code> подключает модуль, <code>module.exports</code> / <code>exports</code> задаёт то, что модуль экспортирует. Модули кэшируются после первого подключения.</p>
-          <p>Встроенные модули (<code>fs</code>, <code>path</code>, <code>http</code>) поставляются с Node и не устанавливаются. Сторонние ставятся из npm в <code>node_modules</code>, подключаются по имени, а версии фиксируются в <code>package.json</code>.</p>
+          <p>В CommonJS каждый файл — отдельный модуль. <code>require()</code> подключает модуль, <code>module.exports</code> / <code>exports</code> задаёт экспорт. После первого подключения модуль кэшируется.</p>
+          <p>Встроенные модули (<code>fs</code>, <code>path</code>, <code>http</code>) идут вместе с Node и не требуют установки. Сторонние тянутся из npm в <code>node_modules</code>, подключаются по имени, а версии фиксируются в <code>package.json</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Проектирование сущностей и таблиц, роль первичных и внешних ключей</summary>
         <div class="answer">
-          <p>Сущность превращается в таблицу, её атрибуты — в столбцы, а записи — в строки. Связи реализуются через ключи.</p>
-          <p><b>Первичный ключ</b> (PRIMARY KEY) уникально идентифицирует строку. <b>Внешний ключ</b> (FOREIGN KEY) ссылается на PK другой таблицы и обеспечивает ссылочную целостность: нельзя вставить связь с несуществующей записью.</p>
+          <p>При проектировании сущность становится таблицей, её атрибуты — столбцами, а записи — строками. Связи между таблицами держатся на ключах.</p>
+          <p><b>Первичный ключ</b> (PRIMARY KEY) уникально определяет строку. <b>Внешний ключ</b> (FOREIGN KEY) ссылается на PK другой таблицы и следит за ссылочной целостностью: связь с несуществующей записью просто не даст вставить.</p>
         </div>
       </details>
       <details class="qa">
@@ -1491,6 +1886,18 @@ employees
 // Вывод: Пётр, Анна</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 3</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Модуль</b> — изолированный файл с кодом.</li>
+            <li><b>require</b> — подключение модуля (CommonJS).</li>
+            <li><b>module.exports</b> — экспорт значений модуля.</li>
+            <li><b>Первичный ключ</b> — уникальный идентификатор строки.</li>
+            <li><b>Внешний ключ</b> — ссылка на PK другой таблицы.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-4">
@@ -1498,15 +1905,15 @@ employees
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Модуль path, абсолютные и относительные пути</summary>
         <div class="answer">
-          <p>Модуль <code>path</code> содержит утилиты для путей: <code>join</code> (склеивает и нормализует), <code>resolve</code> (делает абсолютным), <code>basename</code>, <code>dirname</code>, <code>extname</code>, <code>sep</code>, <code>parse</code>.</p>
-          <p><b>Абсолютный</b> путь начинается от корня (<code>C:\</code> или <code>/</code>) и не зависит от текущей папки. <b>Относительный</b> отсчитывается от текущей рабочей директории (<code>process.cwd()</code>) или расположения файла и может содержать <code>./</code> и <code>../</code>.</p>
+          <p>Модуль <code>path</code> — это набор утилит для работы с путями: <code>join</code> (склеить и нормализовать), <code>resolve</code> (сделать абсолютным), а ещё <code>basename</code>, <code>dirname</code>, <code>extname</code>, <code>sep</code>, <code>parse</code>.</p>
+          <p><b>Абсолютный</b> путь начинается от корня (<code>C:\</code> или <code>/</code>) и не зависит от текущей папки. <b>Относительный</b> считается от рабочей директории (<code>process.cwd()</code>) или от места файла и может содержать <code>./</code> и <code>../</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Ограничения целостности в реляционной БД и зачем они нужны</summary>
         <div class="answer">
-          <p>Основные ограничения: <code>PRIMARY KEY</code>, <code>UNIQUE</code>, <code>NOT NULL</code>, <code>FOREIGN KEY</code>, <code>CHECK</code>, <code>DEFAULT</code>.</p>
-          <p>Они обеспечивают корректность и согласованность данных на уровне БД, не полагаясь только на приложение: предотвращают дубли, пустые обязательные значения, некорректные диапазоны и «осиротевшие» записи.</p>
+          <p>Главные ограничения целостности: <code>PRIMARY KEY</code>, <code>UNIQUE</code>, <code>NOT NULL</code>, <code>FOREIGN KEY</code>, <code>CHECK</code> и <code>DEFAULT</code>.</p>
+          <p>Они держат данные в порядке на уровне самой БД, а не только в приложении: не дают появиться дублям, пустым обязательным значениям, неверным диапазонам и «осиротевшим» записям.</p>
         </div>
       </details>
       <details class="qa">
@@ -1523,6 +1930,18 @@ console.log(add(4, 5));      // 9
 console.log(multiply(4, 5)); // 20</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 4</summary>
+        <div class="answer">
+          <ul>
+            <li><b>path</b> — модуль работы с путями.</li>
+            <li><b>Абсолютный путь</b> — путь от корня файловой системы.</li>
+            <li><b>Относительный путь</b> — путь от текущего каталога.</li>
+            <li><b>Ограничение целостности</b> — правило корректности данных.</li>
+            <li><b>NOT NULL / UNIQUE</b> — обязательность и уникальность значения.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-5">
@@ -1530,17 +1949,18 @@ console.log(multiply(4, 5)); // 20</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое __dirname и зачем он при построении путей</summary>
         <div class="answer">
-          <p><code>__dirname</code> — переменная модуля CommonJS, содержащая абсолютный путь к папке текущего файла (а <code>__filename</code> — путь к самому файлу).</p>
-          <p>Её используют, чтобы путь не зависел от того, из какой папки запущена программа: <code>path.join(__dirname, 'data', 'users.json')</code>. В ES-модулях аналог — <code>import.meta.url</code>.</p>
+          <p><code>__dirname</code> — переменная модуля CommonJS, в которой лежит абсолютный путь к папке текущего файла (а <code>__filename</code> — путь к самому файлу).</p>
+          <p>Нужна она, чтобы путь не ломался от того, из какой папки запустили программу: <code>path.join(__dirname, 'data', 'users.json')</code>. В ES-модулях вместо неё — <code>import.meta.url</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Связи один-к-одному, один-ко-многим, многие-ко-многим</summary>
         <div class="answer">
+          <p>Три классических вида связей:</p>
           <ul>
-            <li><b>1:1</b> — одна запись связана с одной; реализуется внешним ключом с ограничением <code>UNIQUE</code> или объединением в одну таблицу.</li>
-            <li><b>1:N</b> — одна запись связана с многими; внешний ключ хранится в дочерней таблице (<code>posts.user_id → users.id</code>).</li>
-            <li><b>N:N</b> — реализуется через промежуточную таблицу с двумя внешними ключами (<code>students_courses</code>).</li>
+            <li><b>1:1</b> — одна запись ровно с одной: делают внешним ключом с <code>UNIQUE</code> или вообще сливают в одну таблицу.</li>
+            <li><b>1:N</b> — одна запись со многими: внешний ключ живёт в дочерней таблице (<code>posts.user_id → users.id</code>).</li>
+            <li><b>N:N</b> — многие со многими: нужна промежуточная таблица с двумя внешними ключами (<code>students_courses</code>).</li>
           </ul>
         </div>
       </details>
@@ -1558,6 +1978,18 @@ console.log(square(5));        // 25
 console.log(rectangle(4, 6));  // 24</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 5</summary>
+        <div class="answer">
+          <ul>
+            <li><b>__dirname</b> — каталог текущего модуля.</li>
+            <li><b>__filename</b> — полный путь к файлу модуля.</li>
+            <li><b>Один-к-одному</b> — одна запись связана с одной.</li>
+            <li><b>Один-ко-многим</b> — одна запись связана с многими.</li>
+            <li><b>Многие-ко-многим</b> — связь через промежуточную таблицу.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-6">
@@ -1565,15 +1997,15 @@ console.log(rectangle(4, 6));  // 24</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Методы синхронной работы с файлами и их ограничения</summary>
         <div class="answer">
-          <p>Синхронные методы: <code>readFileSync</code>, <code>writeFileSync</code>, <code>appendFileSync</code>, <code>mkdirSync</code>, <code>readdirSync</code>, <code>unlinkSync</code>, <code>statSync</code> и др.</p>
-          <p>Ограничение — они <b>блокируют Event Loop</b> и весь поток на время операции. Для сервера и больших файлов это плохо (запросы ждут), поэтому их используют в простых скриптах и при старте приложения.</p>
+          <p>Синхронные методы — это <code>readFileSync</code>, <code>writeFileSync</code>, <code>appendFileSync</code>, <code>mkdirSync</code>, <code>readdirSync</code>, <code>unlinkSync</code>, <code>statSync</code> и другие.</p>
+          <p>Главный минус: они <b>блокируют Event Loop</b> и весь поток на время операции. На сервере и с большими файлами это плохо — остальные запросы ждут. Поэтому такие методы берут в простых скриптах и при старте приложения.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое ORM, Prisma Schema и Prisma Client</summary>
         <div class="answer">
-          <p>ORM (Object-Relational Mapping) — библиотека, которая отображает таблицы БД в модели/объекты и позволяет работать с данными через код вместо ручного SQL.</p>
-          <p><b>Prisma Schema</b> (<code>schema.prisma</code>) описывает источник данных и модели. <b>Prisma Client</b> — сгенерированный типобезопасный клиент для CRUD-запросов (<code>prisma.user.findMany()</code>).</p>
+          <p>ORM (Object-Relational Mapping) — это библиотека, которая превращает таблицы БД в модели-объекты, чтобы работать с данными через код, а не писать SQL руками.</p>
+          <p><b>Prisma Schema</b> (<code>schema.prisma</code>) описывает источник данных и модели. <b>Prisma Client</b> — сгенерированный типобезопасный клиент для CRUD вроде <code>prisma.user.findMany()</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -1590,6 +2022,18 @@ console.log(toUpper('hello'));   // HELLO
 console.log(getLength('hello')); // 5</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 6</summary>
+        <div class="answer">
+          <ul>
+            <li><b>fs</b> — модуль файловой системы.</li>
+            <li><b>Синхронный ввод-вывод</b> — блокирует поток до завершения.</li>
+            <li><b>ORM</b> — объектно-реляционное отображение.</li>
+            <li><b>Prisma Schema</b> — описание моделей и связей.</li>
+            <li><b>Prisma Client</b> — клиент для запросов к БД.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-7">
@@ -1597,20 +2041,20 @@ console.log(getLength('hello')); // 5</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Эволюция асинхронного подхода: callbacks → Promise → async/await → fs.promises</summary>
         <div class="answer">
-          <p>Сначала использовали <b>callbacks</b>: функция получала callback и ошибку первым аргументом (<code>err, data</code>). При вложенности возникал «callback hell».</p>
-          <p>Затем появились <b>Promise</b> (<code>.then/.catch</code>, цепочки), потом <b>async/await</b> (синхронный вид и <code>try/catch</code>), а <code>fs.promises</code> дал готовые промис-версии файловых API. Читаемость и обработка ошибок улучшались на каждом шаге.</p>
+          <p>Сначала все жили на <b>callbacks</b>: функция принимала callback, где ошибка шла первым аргументом (<code>err, data</code>). Стоило вложить пару таких друг в друга — и получался «callback hell».</p>
+          <p>Потом пришли <b>Promise</b> (<code>.then/.catch</code>, цепочки), затем <b>async/await</b> (код выглядит почти синхронно, а ошибки ловит <code>try/catch</code>), а <code>fs.promises</code> дал готовые промис-версии файловых API. С каждым шагом читать код и обрабатывать ошибки становилось проще.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Подключение Prisma и описание моделей данных</summary>
         <div class="answer">
-          <p>Устанавливают <code>prisma</code> и <code>@prisma/client</code>, выполняют <code>npx prisma init</code>. В <code>schema.prisma</code> задают <code>datasource db</code> (provider, url из env) и <code>generator client</code>, затем описывают модели.</p>
+          <p>Ставим <code>prisma</code> и <code>@prisma/client</code>, запускаем <code>npx prisma init</code>. Дальше в <code>schema.prisma</code> настраиваем <code>datasource db</code> (provider и url из env) и <code>generator client</code>, а потом описываем модели.</p>
 <pre><code>model User {
   id    Int    @id @default(autoincrement())
   email String @unique
   name  String
 }</code></pre>
-          <p>После этого выполняют <code>npx prisma migrate dev</code> и используют <code>new PrismaClient()</code>.</p>
+          <p>Остаётся прогнать <code>npx prisma migrate dev</code> — и можно работать через <code>new PrismaClient()</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -1624,6 +2068,18 @@ const file = path.join(__dirname, '..', 'data', 'users.json');
 console.log(fs.readFileSync(file, 'utf8'));</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 7</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Callback</b> — функция, вызываемая по завершении операции.</li>
+            <li><b>Promise</b> — объект асинхронного результата.</li>
+            <li><b>async/await</b> — синтаксис поверх промисов.</li>
+            <li><b>fs.promises</b> — промис-версия модуля <code>fs</code>.</li>
+            <li><b>path.join</b> — сборка пути из частей.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-8">
@@ -1631,8 +2087,8 @@ console.log(fs.readFileSync(file, 'utf8'));</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое JSON, JSON.parse и JSON.stringify при хранении в файлах</summary>
         <div class="answer">
-          <p>JSON — текстовый формат обмена данными: объекты, массивы, строки, числа, <code>true/false</code>, <code>null</code>.</p>
-          <p><code>JSON.stringify(obj)</code> превращает объект в строку (сериализация), <code>JSON.parse(str)</code> — строку в объект (десериализация). При хранении: объект → <code>stringify</code> → запись в файл; чтение файла → <code>parse</code>. Ошибки разбора ловят через <code>try/catch</code>. Функции и <code>undefined</code> не сохраняются.</p>
+          <p>JSON — это текстовый формат обмена данными. В нём живут объекты, массивы, строки, числа, <code>true/false</code> и <code>null</code>.</p>
+          <p><code>JSON.stringify(obj)</code> превращает объект в строку (сериализация), <code>JSON.parse(str)</code> — строку в объект (десериализация). При хранении: объект → <code>stringify</code> → файл, чтение → <code>parse</code>. Ошибки разбора ловят через <code>try/catch</code>. Функции и <code>undefined</code> не сохраняются.</p>
         </div>
       </details>
       <details class="qa">
@@ -1650,7 +2106,7 @@ await prisma.user.update({ where: { id: 1 }, data: { name: 'Алишер' } });
 
 // Delete
 await prisma.user.delete({ where: { id: 1 } });</code></pre>
-          <p>Также есть <code>findFirst</code>, <code>upsert</code>, <code>count</code>.</p>
+          <p>Из полезного ещё: <code>findFirst</code>, <code>upsert</code> и <code>count</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -1661,6 +2117,18 @@ const fs = require('fs');
 
 const file = path.join(__dirname, '..', 'config', 'settings.json');
 console.log(fs.readFileSync(file, 'utf8'));</code></pre>
+        </div>
+      </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 8</summary>
+        <div class="answer">
+          <ul>
+            <li><b>JSON</b> — текстовый формат данных.</li>
+            <li><b>JSON.parse</b> — строка в объект.</li>
+            <li><b>JSON.stringify</b> — объект в строку.</li>
+            <li><b>Prisma CRUD</b> — <code>create</code>, <code>findMany</code>, <code>update</code>, <code>delete</code>.</li>
+            <li><b>path.join</b> — склейка пути.</li>
+          </ul>
         </div>
       </details>
     </article>
@@ -1677,12 +2145,12 @@ console.log(fs.readFileSync(file, 'utf8'));</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Получение и изменение связанных данных в Prisma</summary>
         <div class="answer">
-          <p>Связанные данные получают через <code>include</code>/<code>select</code>:</p>
+          <p>Связанные данные подтягивают через <code>include</code> или <code>select</code>:</p>
 <pre><code>const user = await prisma.user.findUnique({
   where: { id: 1 },
   include: { posts: true }
 });</code></pre>
-          <p>Изменяют через вложенные операции: <code>create</code>, <code>connect</code>, <code>disconnect</code>, <code>update</code>, <code>delete</code> внутри <code>data</code>.</p>
+          <p>А меняют их вложенными операциями прямо внутри <code>data</code>: <code>create</code>, <code>connect</code>, <code>disconnect</code>, <code>update</code>, <code>delete</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -1695,6 +2163,18 @@ const file = path.join(__dirname, '..', 'files', 'message.txt');
 console.log(fs.readFileSync(file, 'utf8'));</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 9</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Stream</b> — потоковая обработка данных по частям.</li>
+            <li><b>Readable</b> — поток чтения.</li>
+            <li><b>Writable</b> — поток записи.</li>
+            <li><b>pipe</b> — связывает <code>Readable</code> с <code>Writable</code>.</li>
+            <li><b>include</b> — подгрузка связанных данных в Prisma.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-10">
@@ -1702,15 +2182,15 @@ console.log(fs.readFileSync(file, 'utf8'));</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>package.json, node_modules и зависимости в NPM</summary>
         <div class="answer">
-          <p><code>package.json</code> — манифест проекта: имя, версия, <code>scripts</code>, <code>dependencies</code>, <code>devDependencies</code>, <code>type</code>, <code>main</code>.</p>
-          <p><code>node_modules</code> — папка установленных зависимостей (создаётся <code>npm install</code>, обычно не коммитится). NPM читает <code>package.json</code>, ставит пакеты по semver-диапазонам, а точные версии фиксирует в <code>package-lock.json</code>.</p>
+          <p><code>package.json</code> — это паспорт проекта: имя, версия, <code>scripts</code>, <code>dependencies</code>, <code>devDependencies</code>, <code>type</code>, <code>main</code> и прочее.</p>
+          <p><code>node_modules</code> — папка с установленными зависимостями. Её создаёт <code>npm install</code>, и обычно в репозиторий она не попадает. NPM читает <code>package.json</code>, ставит пакеты по semver-диапазонам, а точные версии запоминает в <code>package-lock.json</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое миграции и как они применяются в Prisma</summary>
         <div class="answer">
-          <p>Миграции — версионированные изменения схемы БД, которые генерируются из изменений Prisma Schema и применяются по порядку.</p>
-          <p>Команды: <code>npx prisma migrate dev</code> (создать и применить в разработке), <code>npx prisma migrate deploy</code> (применить в проде), <code>npx prisma migrate reset</code> (сбросить), <code>npx prisma db push</code> (синхронизировать без истории). Файлы миграций лежат в <code>prisma/migrations</code>.</p>
+          <p>Миграции — это версии изменений схемы БД. Они генерируются из изменений Prisma Schema и применяются по порядку, шаг за шагом.</p>
+          <p>Основные команды: <code>npx prisma migrate dev</code> — создать и применить в разработке, <code>npx prisma migrate deploy</code> — применить в проде, <code>npx prisma migrate reset</code> — сбросить, <code>npx prisma db push</code> — синхронизировать без истории. Сами файлы миграций лежат в <code>prisma/migrations</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -1729,6 +2209,18 @@ async function main() {
 main();</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 10</summary>
+        <div class="answer">
+          <ul>
+            <li><b>package.json</b> — манифест проекта и зависимостей.</li>
+            <li><b>node_modules</b> — каталог установленных пакетов.</li>
+            <li><b>Зависимость</b> — внешний пакет, нужный проекту.</li>
+            <li><b>Миграция</b> — версионированное изменение схемы БД.</li>
+            <li><b>try/catch</b> — обработка ошибок чтения.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-11">
@@ -1736,7 +2228,7 @@ main();</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>EventEmitter и событийная модель для слабосвязанных компонентов</summary>
         <div class="answer">
-          <p><code>EventEmitter</code> (модуль <code>events</code>) реализует паттерн «наблюдатель»: <code>on/once</code> подписывают обработчики, <code>emit</code> генерирует событие, <code>off/removeListener</code> отписывает.</p>
+          <p><code>EventEmitter</code> (из модуля <code>events</code>) — это паттерн «наблюдатель» в действии: <code>on/once</code> подписывают обработчики, <code>emit</code> генерирует событие, а <code>off/removeListener</code> отписывает.</p>
           <p>Компоненты не зависят друг от друга напрямую, а общаются через события — это снижает связанность и упрощает расширение.</p>
 <pre><code>emitter.on('paid', order =&gt; console.log(order.id));
 emitter.emit('paid', { id: 1 });</code></pre>
@@ -1745,8 +2237,8 @@ emitter.emit('paid', { id: 1 });</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Начальное заполнение БД (seed)</summary>
         <div class="answer">
-          <p>Seed нужен для заполнения БД начальными данными: справочниками, администратором, категориями, тестовыми записями.</p>
-          <p>Выполняется скриптом с Prisma Client. Команду прописывают в <code>package.json</code> (<code>"prisma": {"seed": "node prisma/seed.js"}</code>) и запускают <code>npx prisma db seed</code>. Для повторного запуска используют <code>upsert</code>.</p>
+          <p>Seed нужен, чтобы сразу наполнить БД стартовыми данными: справочниками, админом, категориями, тестовыми записями.</p>
+          <p>Делается это скриптом с Prisma Client. Команду прописывают в <code>package.json</code> (<code>"prisma": {"seed": "node prisma/seed.js"}</code>) и запускают <code>npx prisma db seed</code>. А чтобы прогнать повторно без ошибок — используют <code>upsert</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -1765,6 +2257,18 @@ async function main() {
 main();</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 11</summary>
+        <div class="answer">
+          <ul>
+            <li><b>EventEmitter</b> — класс событийной модели Node.js.</li>
+            <li><b>emit</b> — генерация события.</li>
+            <li><b>on</b> — подписка на событие.</li>
+            <li><b>seed</b> — начальное заполнение БД.</li>
+            <li><b>JSON.parse</b> — разбор JSON.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-12">
@@ -1772,8 +2276,8 @@ main();</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Зачем нужен файл .env и как настраивается конфигурация</summary>
         <div class="answer">
-          <p><code>.env</code> хранит переменные окружения в формате <code>KEY=VALUE</code>: порты, секреты, строки подключения к БД. Библиотека <code>dotenv</code> загружает их в <code>process.env</code>.</p>
-          <p>Так конфигурация отделена от кода, файл не коммитится (<code>.gitignore</code>), а значения могут различаться для dev и prod.</p>
+          <p><code>.env</code> хранит переменные окружения в формате <code>KEY=VALUE</code>: порты, секреты, строки подключения к БД. Библиотека <code>dotenv</code> подгружает их в <code>process.env</code>.</p>
+          <p>Зачем так: конфигурация отделена от кода, файл не коммитится (он в <code>.gitignore</code>), а значения для dev и prod могут отличаться.</p>
 <pre><code>// .env
 PORT=3000
 DATABASE_URL=postgresql://user:pass@localhost/db</code></pre>
@@ -1782,7 +2286,7 @@ DATABASE_URL=postgresql://user:pass@localhost/db</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Что такое транзакция и какие свойства она гарантирует</summary>
         <div class="answer">
-          <p>Транзакция — набор операций, выполняемых как единое целое («всё или ничего»). Гарантирует свойства <b>ACID</b>:</p>
+          <p>Транзакция — это несколько операций, которые выполняются как одно целое: либо всё, либо ничего. За это отвечают свойства <b>ACID</b>:</p>
           <ul>
             <li><b>Atomicity</b> — атомарность (либо всё, либо откат);</li>
             <li><b>Consistency</b> — согласованность данных;</li>
@@ -1808,6 +2312,18 @@ async function copy() {
 copy();</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 12</summary>
+        <div class="answer">
+          <ul>
+            <li><b>.env</b> — файл с переменными окружения.</li>
+            <li><b>Переменная окружения</b> — конфигурация вне кода.</li>
+            <li><b>Транзакция</b> — группа операций «всё или ничего».</li>
+            <li><b>ACID</b> — атомарность, согласованность, изолированность, долговечность.</li>
+            <li><b>fs.copyFile</b> — копирование файла.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-13">
@@ -1815,15 +2331,15 @@ copy();</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Структура HTTP-запроса и ответа: заголовки, тело, статус-коды</summary>
         <div class="answer">
-          <p><b>Запрос</b>: метод, путь/URL, версия, заголовки (<code>Host</code>, <code>Content-Type</code>, <code>Accept</code>), тело. <b>Ответ</b>: версия, статус-код и текст (<code>200 OK</code>, <code>404 Not Found</code>), заголовки (<code>Content-Type</code>, <code>Set-Cookie</code>), тело.</p>
-          <p>Группы статусов: 1xx — информационные, 2xx — успех, 3xx — перенаправление, 4xx — ошибка клиента, 5xx — ошибка сервера.</p>
+          <p>В <b>запросе</b> есть метод, путь/URL, версия, заголовки (<code>Host</code>, <code>Content-Type</code>, <code>Accept</code>) и тело. В <b>ответе</b> — версия, статус-код с текстом (<code>200 OK</code>, <code>404 Not Found</code>), заголовки (<code>Content-Type</code>, <code>Set-Cookie</code>) и тело.</p>
+          <p>Статусы делятся на группы: 1xx — информация, 2xx — успех, 3xx — перенаправление, 4xx — ошибка на стороне клиента, 5xx — ошибка на стороне сервера.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Применение транзакций в приложении и когда без них нельзя</summary>
         <div class="answer">
-          <p>Несколько связанных изменений оборачивают в транзакцию: <code>BEGIN … COMMIT</code> при успехе и <code>ROLLBACK</code> при ошибке. В Prisma — <code>prisma.$transaction()</code>.</p>
-          <p>Без транзакции нельзя обойтись там, где частичное изменение недопустимо: денежный перевод (списание и зачисление), оформление заказа (списание остатка и создание записи), удаление связанных данных.</p>
+          <p>Когда изменения связаны, их заворачивают в транзакцию: <code>BEGIN … COMMIT</code> при успехе и <code>ROLLBACK</code> при ошибке. В Prisma для этого есть <code>prisma.$transaction()</code>.</p>
+          <p>Без транзакции не обойтись там, где часть изменений применить нельзя: перевод денег (списание и зачисление), оформление заказа (списать остаток и создать запись), удаление связанных данных.</p>
         </div>
       </details>
       <details class="qa">
@@ -1838,6 +2354,18 @@ rs.pipe(ws);
 ws.on('finish', () =&gt; console.log('Копирование завершено'));</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 13</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Статус-код</b> — число результата ответа (200, 404 и др.).</li>
+            <li><b>Заголовки</b> — метаданные HTTP-сообщения.</li>
+            <li><b>Тело</b> — полезная нагрузка.</li>
+            <li><b>Транзакция</b> — атомарная группа операций.</li>
+            <li><b>pipe</b> — потоковая передача данных.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-14">
@@ -1845,7 +2373,7 @@ ws.on('finish', () =&gt; console.log('Копирование завершено'
       <details class="qa">
         <summary><span class="tag">Теория 1</span>GET-параметры и POST-запросы, создание сервера на модуле http</summary>
         <div class="answer">
-          <p><b>GET</b> передаёт данные в query string URL: они видны, ограничены длиной, кэшируются, запрос идемпотентен. <b>POST</b> передаёт данные в теле: не видны в URL, объём больше, не кэшируются, используется для создания/изменения.</p>
+          <p><b>GET</b> передаёт данные в query string URL: их видно, длина ограничена, ответы кэшируются, а сам запрос идемпотентен. <b>POST</b> кладёт данные в тело: в URL их не видно, объём больше, кэширования нет, и используется он для создания или изменения.</p>
 <pre><code>const http = require('http');
 const server = http.createServer((req, res) =&gt; {
   const url = new URL(req.url, 'http://localhost');
@@ -1859,8 +2387,8 @@ server.listen(3000);</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Сырые SQL-запросы и ORM: плюсы и минусы</summary>
         <div class="answer">
-          <p><b>Raw SQL</b>: полный контроль, максимальная производительность, сложные запросы — но нужна ручная параметризация (иначе SQL-инъекции), нет типов и моделей, больше кода.</p>
-          <p><b>ORM</b>: безопасность (параметризация), типы, модели, миграции, скорость разработки — но накладные расходы и ограничения на сложные запросы. На практике часто комбинируют ORM и <code>$queryRaw</code>.</p>
+          <p><b>Raw SQL</b>: полный контроль, максимум производительности, можно писать любые сложные запросы. Но придётся самому заботиться о параметризации (иначе SQL-инъекции), типов и моделей нет, и кода выходит больше.</p>
+          <p><b>ORM</b>: безопасность (параметризация), типы, модели, миграции, скорость разработки, но есть накладные расходы и ограничения на сложные запросы. На практике часто комбинируют ORM и <code>$queryRaw</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -1876,6 +2404,18 @@ fs.createReadStream('app.log')
   });</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 14</summary>
+        <div class="answer">
+          <ul>
+            <li><b>http-модуль</b> — встроенный модуль создания сервера.</li>
+            <li><b>createServer</b> — создаёт HTTP-сервер.</li>
+            <li><b>GET-параметры</b> — данные в URL.</li>
+            <li><b>POST-тело</b> — данные в теле запроса.</li>
+            <li><b>ORM</b> — слой моделей над SQL.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-15">
@@ -1884,20 +2424,20 @@ fs.createReadStream('app.log')
         <summary><span class="tag">Теория 1</span>Отдача статических файлов и стриминг аудио через Range-запросы</summary>
         <div class="answer">
           <p>Статику отдают middleware <code>express.static('public')</code> или вручную: по URL строят путь, проверяют, что он внутри папки (защита от <code>../</code>), читают файл и отправляют с правильным MIME-типом.</p>
-          <p><b>Range</b>: клиент присылает заголовок <code>Range: bytes=start-end</code>. Сервер отвечает <code>206 Partial Content</code>, заголовками <code>Content-Range</code> и <code>Accept-Ranges: bytes</code>, отдавая часть файла через <code>createReadStream({start, end})</code> — так работает перемотка аудио/видео.</p>
+          <p><b>Range</b> нужен для перемотки: клиент шлёт <code>Range: bytes=start-end</code>, а сервер отвечает <code>206 Partial Content</code> с заголовками <code>Content-Range</code> и <code>Accept-Ranges: bytes</code>, отдавая кусок файла через <code>createReadStream({start, end})</code>. Так и работает перемотка аудио и видео.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Целостность данных при удалении связанных записей</summary>
         <div class="answer">
-          <p>Поведение задаётся в <code>FOREIGN KEY ... ON DELETE</code>:</p>
+          <p>Что делать при удалении связанных записей, решает <code>FOREIGN KEY ... ON DELETE</code>:</p>
           <ul>
-            <li><code>RESTRICT</code>/<code>NO ACTION</code> — запретить удаление, пока есть связанные записи;</li>
-            <li><code>CASCADE</code> — удалить связанные записи;</li>
+            <li><code>RESTRICT</code>/<code>NO ACTION</code> — не давать удалять, пока есть связанные записи;</li>
+            <li><code>CASCADE</code> — удалить и связанные записи;</li>
             <li><code>SET NULL</code> — обнулить внешний ключ (поле должно допускать NULL);</li>
-            <li><code>SET DEFAULT</code> — вернуть значение по умолчанию.</li>
+            <li><code>SET DEFAULT</code> — подставить значение по умолчанию.</li>
           </ul>
-          <p>В Prisma это настраивается через <code>onDelete</code> в relation.</p>
+          <p>В Prisma это задаётся через <code>onDelete</code> в relation.</p>
         </div>
       </details>
       <details class="qa">
@@ -1910,6 +2450,18 @@ fs.createReadStream('products.json')
   .on('finish', () =&gt; console.log('Резервная копия создана'));</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 15</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Статический файл</b> — файл, отдаваемый как есть.</li>
+            <li><b>Range-запрос</b> — запрос части файла (для аудио и видео).</li>
+            <li><b>206 Partial Content</b> — ответ с частью данных.</li>
+            <li><b>ON DELETE CASCADE</b> — удаление связанных записей.</li>
+            <li><b>Целостность данных</b> — корректность связей.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-16">
@@ -1917,15 +2469,15 @@ fs.createReadStream('products.json')
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Express.js и жизненный цикл запроса</summary>
         <div class="answer">
-          <p>Express — минималистичный веб-фреймворк для Node.js: маршрутизация, middleware, удобные <code>req</code>/<code>res</code>, параметры, статика, шаблоны.</p>
-          <p>Жизненный цикл: запрос → middleware по порядку (логгер, <code>express.json</code>, CORS, аутентификация) → маршрут (router → controller → service) → ответ <code>res.json/send</code>. Ошибки передаются в error-middleware.</p>
+          <p>Express — простой и лёгкий веб-фреймворк для Node.js. В нём есть маршрутизация, middleware, удобные <code>req</code>/<code>res</code>, параметры, статика и шаблоны.</p>
+          <p>Жизненный цикл запроса выглядит так: запрос → middleware по очереди (логгер, <code>express.json</code>, CORS, аутентификация) → маршрут (router → controller → service) → ответ через <code>res.json</code>/<code>send</code>. А ошибки улетают в error-middleware.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Аутентификация и авторизация, этапы регистрации</summary>
         <div class="answer">
-          <p><b>Аутентификация</b> — проверка, кто ты (логин/пароль, токен). <b>Авторизация</b> — проверка, что тебе разрешено (права, роли).</p>
-          <p>Регистрация: приём данных → валидация → проверка уникальности email → хеширование пароля → сохранение пользователя (роль по умолчанию) → ответ или выдача токена.</p>
+          <p><b>Аутентификация</b> — это «кто ты?»: логин с паролем или токен. <b>Авторизация</b> — «что тебе можно?»: права и роли.</p>
+          <p>Регистрация по шагам: принимаем данные → валидируем → проверяем, что email уникален → хешируем пароль → сохраняем пользователя (обычно сразу с ролью по умолчанию) → отвечаем или выдаём токен.</p>
         </div>
       </details>
       <details class="qa">
@@ -1939,6 +2491,18 @@ emitter.on('paid', o =&gt; console.log('Заказ ' + o.id + ' оплачен')
 
 emitter.emit('created', { id: 1 }); // Заказ 1 создан
 emitter.emit('paid', { id: 1 });    // Заказ 1 оплачен</code></pre>
+        </div>
+      </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 16</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Express</b> — веб-фреймворк для Node.js.</li>
+            <li><b>Middleware</b> — функция обработки запроса в цепочке.</li>
+            <li><b>Аутентификация</b> — проверка «кто ты».</li>
+            <li><b>Авторизация</b> — проверка прав «что можно».</li>
+            <li><b>EventEmitter</b> — генерация и обработка событий.</li>
+          </ul>
         </div>
       </details>
     </article>
@@ -1961,7 +2525,7 @@ app.listen(3000, () =&gt; console.log('http://localhost:3000'));</code></pre>
         <summary><span class="tag">Теория 2</span>Почему пароли нельзя хранить в открытом виде и как работает хеширование</summary>
         <div class="answer">
           <p>При утечке БД открытые пароли сразу скомпрометированы, а люди переиспользуют пароли на разных сервисах.</p>
-          <p>Пароли хранят в виде необратимого хеша (bcrypt, argon2, scrypt) с солью. Хранится хеш и соль; при входе хешируют введённый пароль и сравнивают. Медленные алгоритмы с солью защищают от перебора и радужных таблиц.</p>
+          <p>Поэтому пароли хранят как необратимый хеш (bcrypt, argon2, scrypt) с солью. В базе лежат хеш и соль; при входе введённый пароль хешируют заново и сравнивают. Медленные алгоритмы с солью защищают от перебора и радужных таблиц.</p>
         </div>
       </details>
       <details class="qa">
@@ -1979,6 +2543,18 @@ emitter.emit('registered', { name: 'Али' });
 emitter.emit('loggedIn', { name: 'Али' });</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 17</summary>
+        <div class="answer">
+          <ul>
+            <li><b>app.listen</b> — запуск сервера на порту.</li>
+            <li><b>Хеширование</b> — необратимое преобразование данных.</li>
+            <li><b>Соль</b> — случайная добавка к паролю перед хешем.</li>
+            <li><b>bcrypt</b> — алгоритм хеширования паролей.</li>
+            <li><b>Событие</b> — сигнал о произошедшем действии.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-18">
@@ -1987,20 +2563,20 @@ emitter.emit('loggedIn', { name: 'Али' });</code></pre>
         <summary><span class="tag">Теория 1</span>Соответствие GET, POST, PUT, PATCH, DELETE операциям над ресурсами</summary>
         <div class="answer">
           <ul>
-            <li><b>GET</b> — чтение ресурса;</li>
-            <li><b>POST</b> — создание (в коллекции);</li>
-            <li><b>PUT</b> — полная замена ресурса;</li>
-            <li><b>PATCH</b> — частичное изменение;</li>
-            <li><b>DELETE</b> — удаление.</li>
+            <li><b>GET</b> — прочитать ресурс;</li>
+            <li><b>POST</b> — создать (в коллекции);</li>
+            <li><b>PUT</b> — заменить ресурс целиком;</li>
+            <li><b>PATCH</b> — изменить частично;</li>
+            <li><b>DELETE</b> — удалить.</li>
           </ul>
-          <p>Это соответствует CRUD: Create — POST, Read — GET, Update — PUT/PATCH, Delete — DELETE.</p>
+          <p>Получается ровно CRUD: Create — POST, Read — GET, Update — PUT/PATCH, Delete — DELETE.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Как устроен JWT и как применяется для аутентификации</summary>
         <div class="answer">
-          <p>JWT — строка из трёх частей base64url: <code>header.payload.signature</code>. Header содержит алгоритм, payload — claims (<code>sub</code>, <code>role</code>, <code>exp</code>) и не является секретным, signature — подпись секретом или приватным ключом.</p>
-          <p>Сервер выдаёт токен при входе; клиент отправляет его в <code>Authorization: Bearer &lt;token&gt;</code>; сервер проверяет подпись и срок. Состояние сессии хранить не нужно (stateless).</p>
+          <p>JWT — это строка из трёх частей, разделённых точкой: <code>header.payload.signature</code> (в base64url). В header лежит алгоритм, в payload — claims вроде <code>sub</code>, <code>role</code>, <code>exp</code> (и он не секретный!), а signature — это подпись секретом или приватным ключом.</p>
+          <p>Сервер выдаёт токен при входе, клиент потом присылает его в <code>Authorization: Bearer &lt;token&gt;</code>, а сервер проверяет подпись и срок. Сессию на сервере хранить не нужно — всё stateless.</p>
         </div>
       </details>
       <details class="qa">
@@ -2018,6 +2594,18 @@ emitter.emit('started', { filename: 'report.pdf' });
 emitter.emit('completed', { filename: 'report.pdf' });</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 18</summary>
+        <div class="answer">
+          <ul>
+            <li><b>REST</b> — стиль API на ресурсах и HTTP-методах.</li>
+            <li><b>PUT</b> — полная замена ресурса.</li>
+            <li><b>PATCH</b> — частичное изменение.</li>
+            <li><b>JWT</b> — токен из <code>header.payload.signature</code>.</li>
+            <li><b>Подпись</b> — защита токена от подделки.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-19">
@@ -2027,16 +2615,16 @@ emitter.emit('completed', { filename: 'report.pdf' });</code></pre>
         <div class="answer">
           <ul>
             <li><b>params</b> — часть пути (<code>/users/:id</code> → <code>req.params.id</code>), идентифицирует ресурс;</li>
-            <li><b>query</b> — после <code>?</code> (<code>?page=2</code> → <code>req.query.page</code>), фильтры и сортировка;</li>
-            <li><b>body</b> — тело запроса (<code>req.body</code> при <code>express.json()</code>), данные создания/изменения.</li>
+            <li><b>query</b> — то, что после <code>?</code> (<code>?page=2</code> → <code>req.query.page</code>), обычно фильтры и сортировка;</li>
+            <li><b>body</b> — тело запроса (<code>req.body</code>, если подключён <code>express.json()</code>), данные для создания или изменения.</li>
           </ul>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Процесс входа: проверка пароля, выдача и проверка токена</summary>
         <div class="answer">
-          <p>Клиент отправляет email и пароль. Сервер находит пользователя, сравнивает пароль с хешем (<code>bcrypt.compare</code>). При успехе создаёт JWT с <code>sub</code>, <code>role</code>, <code>exp</code>, подписывает секретом и возвращает токен.</p>
-          <p>Далее клиент присылает токен в <code>Authorization</code>, а middleware проверяет подпись и срок и добавляет пользователя в <code>req.user</code>.</p>
+          <p>Клиент присылает email и пароль. Сервер находит пользователя и сверяет пароль с хешем (<code>bcrypt.compare</code>). Если всё ок — создаёт JWT с <code>sub</code>, <code>role</code> и <code>exp</code>, подписывает его секретом и отдаёт токен.</p>
+          <p>Дальше клиент шлёт токен в <code>Authorization</code>, а middleware проверяет подпись и срок и кладёт пользователя в <code>req.user</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -2060,6 +2648,18 @@ server.listen(PORT);</code></pre>
           <p>В <code>.env</code>: <code>PORT=3000</code>.</p>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 19</summary>
+        <div class="answer">
+          <ul>
+            <li><b>params</b> — параметры маршрута (<code>/users/:id</code>).</li>
+            <li><b>query</b> — параметры после <code>?</code>.</li>
+            <li><b>body</b> — тело запроса.</li>
+            <li><b>JWT</b> — токен аутентификации.</li>
+            <li><b>401 Unauthorized</b> — нет или неверны учётные данные.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-20">
@@ -2067,16 +2667,16 @@ server.listen(PORT);</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Что такое Express Router и как он структурирует приложение</summary>
         <div class="answer">
-          <p><code>express.Router()</code> — мини-приложение с собственными маршрутами и middleware. Подключается через <code>app.use('/api/users', router)</code>.</p>
-          <p>Позволяет разнести маршруты по файлам/ресурсам, задать общий префикс и повысить читаемость и поддерживаемость проекта.</p>
+          <p><code>express.Router()</code> — это мини-приложение со своими маршрутами и middleware. Подключается через <code>app.use('/api/users', router)</code>.</p>
+          <p>С ним маршруты удобно раскладывать по файлам и ресурсам, задавать общий префикс и держать проект читаемым.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Ролевая модель и защищённые маршруты с проверкой прав</summary>
         <div class="answer">
-          <p>У пользователя есть роль (<code>user</code>, <code>admin</code>, <code>manager</code>). Middleware <code>authenticate</code> проверяет токен и кладёт пользователя в <code>req.user</code>; <code>authorize(roles)</code> проверяет <code>req.user.role</code> и при отсутствии прав возвращает 403.</p>
+          <p>У каждого пользователя есть роль (<code>user</code>, <code>admin</code>, <code>manager</code>). Middleware <code>authenticate</code> проверяет токен и кладёт пользователя в <code>req.user</code>, а <code>authorize(roles)</code> смотрит на <code>req.user.role</code> и без нужных прав отдаёт 403.</p>
 <pre><code>router.delete('/:id', auth, allow('admin'), handler);</code></pre>
-          <p>Для гибкости роли хранят в таблицах <code>users</code>, <code>roles</code>, <code>user_roles</code>.</p>
+          <p>Если ролей много и они меняются, их выносят в таблицы <code>users</code>, <code>roles</code> и <code>user_roles</code> — так гибче.</p>
         </div>
       </details>
       <details class="qa">
@@ -2099,6 +2699,18 @@ const server = http.createServer((req, res) =&gt; {
 server.listen(PORT);</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 20</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Router</b> — модульная группировка маршрутов.</li>
+            <li><b>Ролевая модель</b> — права по ролям.</li>
+            <li><b>403 Forbidden</b> — доступ запрещён.</li>
+            <li><b>Middleware</b> — проверка перед обработчиком.</li>
+            <li><b>res.json</b> — отправка JSON-ответа.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-21">
@@ -2106,15 +2718,15 @@ server.listen(PORT);</code></pre>
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Middleware и последовательность обработки запроса в Express</summary>
         <div class="answer">
-          <p>Middleware — функция <code>(req, res, next)</code>, которая выполняется по цепочке до маршрута или ответа. Порядок совпадает с порядком регистрации: <code>app.use(...)</code> → <code>app.get(...)</code>.</p>
-          <p>Каждый middleware вызывает <code>next()</code>, чтобы передать управление дальше, или завершает ответ. Обработчик ошибок имеет четыре аргумента: <code>(err, req, res, next)</code>.</p>
+          <p>Middleware — это функция <code>(req, res, next)</code>, которая выполняется в цепочке до маршрута или ответа. Порядок ровно такой, в каком её зарегистрировали: <code>app.use(...)</code> → <code>app.get(...)</code>.</p>
+          <p>Внутри middleware либо вызывает <code>next()</code> и передаёт управление дальше, либо сам заканчивает ответ. А обработчик ошибок отличается тем, что принимает четыре аргумента: <code>(err, req, res, next)</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Взаимодействие frontend и backend через REST API при регистрации и входе</summary>
         <div class="answer">
-          <p>Регистрация: <code>POST /auth/register</code> с JSON → 201. Вход: <code>POST /auth/login</code> → токен. Клиент сохраняет токен и отправляет его в <code>Authorization</code> при защищённых запросах.</p>
-          <p>Бэкенд проверяет токен и возвращает данные или ошибки; нужен настроенный CORS; при 401 — переход на логин или обновление токена.</p>
+          <p>Регистрация — это <code>POST /auth/register</code> с JSON, в ответ приходит 201. Вход — <code>POST /auth/login</code>, отдаёт токен. Клиент сохраняет токен и потом шлёт его в <code>Authorization</code> для защищённых запросов.</p>
+          <p>Бэкенд проверяет токен и возвращает данные или ошибки. Ещё нужен настроенный CORS, а при 401 клиент обычно отправляет на логин или обновляет токен.</p>
         </div>
       </details>
       <details class="qa">
@@ -2142,6 +2754,18 @@ app.listen(3000);
 // PATCH /api/products/1 {"price":60} → 200 {"id":1,"price":60}</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 21</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Middleware</b> — функция <code>(req, res, next)</code>.</li>
+            <li><b>next</b> — переход к следующему middleware.</li>
+            <li><b>REST API</b> — интерфейс на HTTP-методах.</li>
+            <li><b>PATCH</b> — частичное обновление.</li>
+            <li><b>req.params</b> — параметры маршрута.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-22">
@@ -2149,20 +2773,20 @@ app.listen(3000);
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Собственный middleware и случаи применения</summary>
         <div class="answer">
-          <p>Собственный middleware — своя функция <code>(req, res, next)</code> для логирования, аутентификации, проверки прав, валидации, rate limit или добавления данных в <code>req</code>.</p>
+          <p>Свой middleware — это просто функция <code>(req, res, next)</code> под конкретную задачу: логирование, аутентификация, проверка прав, валидация, rate limit или добавление данных в <code>req</code>.</p>
 <pre><code>function logger(req, res, next) {
   console.log(req.method, req.url);
   next();
 }
 app.use(logger);</code></pre>
-          <p>Можно подключать глобально или к конкретному маршруту.</p>
+          <p>Подключать можно глобально через <code>app.use</code> или точечно к конкретному маршруту.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Передача и хранение данных аутентификации на клиенте, риски</summary>
         <div class="answer">
-          <p>Токен хранят: в памяти (безопаснее от XSS, но теряется при перезагрузке), в <code>localStorage</code>/<code>sessionStorage</code> (доступны JS — уязвимы к XSS) или в <code>httpOnly Secure SameSite</code> cookie (недоступны JS, но требуется защита от CSRF).</p>
-          <p>Риски: кража токена через XSS, CSRF, утечка через расширения или общий компьютер, слишком долгий срок жизни токена.</p>
+          <p>Токен хранят по-разному: в памяти (безопаснее от XSS, но пропадает при перезагрузке), в <code>localStorage</code>/<code>sessionStorage</code> (доступен JS, значит уязвим к XSS) или в cookie с <code>httpOnly Secure SameSite</code> (JS его не видит, но придётся защищаться от CSRF).</p>
+          <p>Риски в любом варианте: кража токена через XSS, CSRF, утечка через расширения или общий компьютер, слишком долгий срок жизни токена.</p>
         </div>
       </details>
       <details class="qa">
@@ -2190,6 +2814,18 @@ app.listen(3000);
 // PATCH /api/courses/1 {"duration":34} → 200 {"id":1,"duration":34}</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 22</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Пользовательский middleware</b> — своя функция обработки.</li>
+            <li><b>localStorage</b> — хранилище браузера, доступное из JS.</li>
+            <li><b>HttpOnly cookie</b> — cookie, недоступная из JS.</li>
+            <li><b>XSS</b> — внедрение скрипта на страницу.</li>
+            <li><b>CSRF</b> — подделка запроса от имени пользователя.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-23">
@@ -2197,15 +2833,15 @@ app.listen(3000);
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Маршруты, контроллеры, сервисы и разделение приложения на слои</summary>
         <div class="answer">
-          <p><b>Маршруты</b> описывают URL и методы и привязывают их к контроллерам. <b>Контроллеры</b> обрабатывают HTTP: разбирают <code>req</code>, вызывают сервис, формируют <code>res</code> и статус. <b>Сервисы</b> содержат бизнес-логику и работу с БД, не зависят от HTTP.</p>
-          <p>Разделение снижает связанность, упрощает тестирование и переиспользование кода.</p>
+          <p><b>Маршруты</b> — это URL и методы, привязанные к контроллерам. <b>Контроллеры</b> занимаются HTTP: разбирают <code>req</code>, дёргают сервис, собирают <code>res</code> и статус. А <b>сервисы</b> держат бизнес-логику и работу с БД, про HTTP они вообще не знают.</p>
+          <p>Такое разделение уменьшает связанность, упрощает тесты и позволяет переиспользовать код.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Политика одинакового источника и зачем нужен CORS</summary>
         <div class="answer">
           <p>Политика одинакового источника — браузер разрешает запросы к тому же origin (схема + домен + порт).</p>
-          <p>CORS — механизм, позволяющий серверу разрешить кросс-доменные запросы через заголовки <code>Access-Control-Allow-Origin/Methods/Headers</code>. Для «сложных» запросов сначала выполняется preflight <code>OPTIONS</code>. Нужен, когда frontend и backend на разных доменах или портах.</p>
+          <p>CORS — это механизм, которым сервер разрешает кросс-доменные запросы через заголовки <code>Access-Control-Allow-Origin/Methods/Headers</code>. Для «сложных» запросов сначала идёт preflight <code>OPTIONS</code>. Нужен он, когда фронт и бэк живут на разных доменах или портах.</p>
         </div>
       </details>
       <details class="qa">
@@ -2233,6 +2869,18 @@ app.listen(3000);
 // PATCH /api/drinks/1 {"volume":310} → 200 {"id":1,"volume":310}</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 23</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Контроллер</b> — обработчик маршрута.</li>
+            <li><b>Сервис</b> — слой бизнес-логики.</li>
+            <li><b>Разделение слоёв</b> — независимость маршрутов, логики и данных.</li>
+            <li><b>Same-origin</b> — совпадение схемы, домена и порта.</li>
+            <li><b>CORS</b> — разрешения для кросс-доменных запросов.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-24">
@@ -2240,21 +2888,21 @@ app.listen(3000);
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Принципы проектирования ресурсного REST API и CRUD</summary>
         <div class="answer">
-          <p>REST — архитектурный стиль: ресурсы идентифицируются URL, действия — HTTP-методами, взаимодействие stateless, единообразный интерфейс, клиент-сервер, кэшируемость.</p>
-          <p>CRUD: Create/Read/Update/Delete соответствуют POST/GET/PUT-PATCH/DELETE. Ресурсы называют во множественном числе (<code>/users</code>), вложенные — <code>/users/1/posts</code>.</p>
+          <p>REST — это архитектурный стиль, где ресурсы определяются URL, действия — HTTP-методами, а взаимодействие stateless. Плюс единый интерфейс, разделение клиента и сервера и кэшируемость.</p>
+          <p>CRUD ложится на методы один в один: Create/Read/Update/Delete → POST/GET/PUT-PATCH/DELETE. Ресурсы называют во множественном числе (<code>/users</code>), а вложенные — как <code>/users/1/posts</code>.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Настройка CORS для доступа клиента к API</summary>
         <div class="answer">
-          <p>Подключают пакет <code>cors</code> и настраивают origin, методы, заголовки и credentials:</p>
+          <p>Подключают пакет <code>cors</code> и задают origin, методы, заголовки и credentials:</p>
 <pre><code>app.use(cors({
   origin: 'https://app.com',
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
 }));</code></pre>
-          <p>Нельзя использовать <code>*</code> вместе с <code>credentials</code>. Для отдельных маршрутов применяют <code>router.use(cors(options))</code>.</p>
+          <p>Важный нюанс: <code>*</code> нельзя использовать вместе с <code>credentials</code>. А для отдельных маршрутов вешают <code>router.use(cors(options))</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -2282,6 +2930,18 @@ app.listen(3000);
 // PATCH /api/classrooms/1 {"capacity":35} → 200 {"id":1,"capacity":35}</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 24</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Ресурс</b> — сущность API (users, products).</li>
+            <li><b>Эндпоинт</b> — URL и метод API.</li>
+            <li><b>REST</b> — ресурсный стиль API.</li>
+            <li><b>Access-Control-Allow-Origin</b> — заголовок разрешения CORS.</li>
+            <li><b>Preflight</b> — предварительный OPTIONS-запрос.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-25">
@@ -2289,9 +2949,9 @@ app.listen(3000);
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Полный набор CRUD-операций для ресурса в REST API</summary>
         <div class="answer">
-          <p>Для ресурса <code>/items</code> нужны:</p>
+          <p>Для ресурса <code>/items</code> обычно нужен такой набор:</p>
           <ul>
-            <li><code>GET /items</code> — список; <code>GET /items/:id</code> — один (404, если нет);</li>
+            <li><code>GET /items</code> — список, <code>GET /items/:id</code> — один (404, если нет);</li>
             <li><code>POST /items</code> — создать (201);</li>
             <li><code>PUT/PATCH /items/:id</code> — обновить (200/404);</li>
             <li><code>DELETE /items/:id</code> — удалить (204/404).</li>
@@ -2302,6 +2962,7 @@ app.listen(3000);
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Угрозы для REST API и способы защиты</summary>
         <div class="answer">
+          <p>Основные угрозы и чем от них защищаются:</p>
           <ul>
             <li>SQL/NoSQL-инъекции — параметризация, ORM, валидация;</li>
             <li>XSS — экранирование, Helmet, CSP;</li>
@@ -2310,7 +2971,7 @@ app.listen(3000);
             <li>IDOR — проверка прав на каждый объект;</li>
             <li>брутфорс/DDoS — rate limit;</li>
             <li>mass assignment — whitelist полей;</li>
-            <li>перехват трафика — HTTPS; также мисконфигурация CORS и утечки в логах.</li>
+            <li>перехват трафика — HTTPS; а ещё мисконфигурация CORS и утечки в логах.</li>
           </ul>
         </div>
       </details>
@@ -2339,6 +3000,18 @@ app.listen(3000);
 // PATCH /api/routes/1 {"distance":22} → 200 {"id":1,"distance":22}</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 25</summary>
+        <div class="answer">
+          <ul>
+            <li><b>CRUD</b> — Create, Read, Update, Delete.</li>
+            <li><b>Идемпотентность</b> — повторный вызов не меняет результат.</li>
+            <li><b>Rate limit</b> — ограничение частоты запросов.</li>
+            <li><b>SQL-инъекция</b> — внедрение SQL через ввод.</li>
+            <li><b>Валидация</b> — проверка входных данных.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-26">
@@ -2347,14 +3020,14 @@ app.listen(3000);
         <summary><span class="tag">Теория 1</span>Валидация входных данных и её реализация в Express</summary>
         <div class="answer">
           <p>Валидация проверяет тип, формат, длину и диапазон данных до бизнес-логики и БД. Она защищает от ошибок и атак (инъекции, мусорные данные).</p>
-          <p>Реализация: ручные проверки в middleware или библиотеки (<code>joi</code>, <code>zod</code>, <code>express-validator</code>). При ошибке возвращают 400 Bad Request с деталями.</p>
+          <p>Делают это либо ручными проверками в middleware, либо библиотеками (<code>joi</code>, <code>zod</code>, <code>express-validator</code>). Если данные не прошли — отвечают 400 Bad Request с деталями.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Helmet и Rate Limit, их подключение</summary>
         <div class="answer">
-          <p><b>Helmet</b> — набор middleware для security-заголовков (CSP, X-Frame-Options, HSTS, noSniff и др.): <code>app.use(helmet())</code>.</p>
-          <p><b>express-rate-limit</b> ограничивает число запросов с одного IP за период:</p>
+          <p><b>Helmet</b> — это набор middleware, который выставляет security-заголовки (CSP, X-Frame-Options, HSTS, noSniff и другие). Подключается одной строкой: <code>app.use(helmet())</code>.</p>
+          <p><b>express-rate-limit</b> ограничивает количество запросов с одного IP за период:</p>
 <pre><code>const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100 });
 app.use(limiter);</code></pre>
           <p>Защищают от брутфорса, парсинга и простого DoS.</p>
@@ -2385,6 +3058,18 @@ app.listen(3000);
 // PATCH /api/plans/1 {"traffic":30} → 200 {"id":1,"traffic":30}</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 26</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Валидация</b> — проверка типа, формата и диапазона.</li>
+            <li><b>Схема валидации</b> — правила проверки (Joi, Zod).</li>
+            <li><b>Helmet</b> — middleware защитных HTTP-заголовков.</li>
+            <li><b>Rate limit</b> — лимит запросов.</li>
+            <li><b>400 Bad Request</b> — неверный запрос.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-27">
@@ -2392,7 +3077,7 @@ app.listen(3000);
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Централизованная обработка ошибок в Express</summary>
         <div class="answer">
-          <p>Ошибки передают в <code>next(err)</code> (или ловят в async-обёртке) и обрабатывают единым error-middleware с четырьмя аргументами:</p>
+          <p>Ошибки передают в <code>next(err)</code> (или ловят в async-обёртке), а потом разбирает один общий error-middleware с четырьмя аргументами:</p>
 <pre><code>app.use((err, req, res, next) =&gt; {
   console.error(err);
   res.status(err.status || 500).json({ error: err.message });
@@ -2403,8 +3088,8 @@ app.listen(3000);
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Почему нельзя доверять входным данным и как валидация защищает приложение</summary>
         <div class="answer">
-          <p>Любые данные от клиента могут быть вредоносными или некорректными: инъекции, XSS, подмена типов, огромные файлы, обход бизнес-логики.</p>
-          <p>Серверная валидация (тип, формат, длина, диапазон, whitelist) до обработки, параметризованные запросы и экранирование вывода предотвращают инъекции, падения и обход проверок.</p>
+          <p>Данным от клиента верить нельзя: там может быть что угодно — инъекции, XSS, подмена типов, огромные файлы, попытки обойти бизнес-логику.</p>
+          <p>Выручает серверная валидация (тип, формат, длина, диапазон, whitelist) до обработки, параметризованные запросы и экранирование вывода. Всё это вместе не даёт провернуть инъекции, уронить сервер и обойти проверки.</p>
         </div>
       </details>
       <details class="qa">
@@ -2432,6 +3117,18 @@ app.listen(3000);
 // PATCH /api/projects/1 {"budget":100010} → 200 {"id":1,"budget":100010}</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 27</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Error middleware</b> — обработчик <code>(err, req, res, next)</code>.</li>
+            <li><b>next(err)</b> — передача ошибки дальше.</li>
+            <li><b>500</b> — внутренняя ошибка сервера.</li>
+            <li><b>Валидация</b> — проверка входа.</li>
+            <li><b>Санитайзинг</b> — очистка опасных данных.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-28">
@@ -2439,16 +3136,16 @@ app.listen(3000);
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Взаимодействие клиентского приложения с Express API и проверка обмена</summary>
         <div class="answer">
-          <p>Клиент отправляет HTTP-запросы к API через <code>fetch</code>/<code>axios</code>, сервер отвечает JSON. Проверяют обмен в DevTools (вкладка Network), Postman или curl: URL, метод, заголовки, тело, статус и ответ.</p>
-          <p>При разных origin нужен настроенный CORS.</p>
+          <p>Клиент шлёт HTTP-запросы к API через <code>fetch</code> или <code>axios</code>, а сервер отвечает JSON. Смотреть обмен удобно в DevTools (вкладка Network), Postman или curl: URL, метод, заголовки, тело, статус и ответ.</p>
+          <p>Если origin разные — понадобится настроенный CORS.</p>
 <pre><code>fetch('/api/users').then(r =&gt; r.json()).then(console.log);</code></pre>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Риски загрузки пользовательских файлов</summary>
         <div class="answer">
-          <p>Вредоносные файлы (web-shell, скрипты), исполнение загруженного кода, path traversal в имени, огромные файлы (DoS), подмена MIME-типа, вирусы, перезапись чужих файлов, XSS через SVG/HTML.</p>
-          <p>Нужно ограничивать тип и размер, хранить файлы вне webroot, переименовывать, проверять содержимое и отдавать с безопасными заголовками.</p>
+          <p>Рисков хватает: вредоносные файлы (web-shell, скрипты), исполнение загруженного кода, path traversal в имени, огромные файлы (DoS), подмена MIME-типа, вирусы, перезапись чужих файлов и XSS через SVG/HTML.</p>
+          <p>Поэтому ограничивают тип и размер, хранят файлы вне webroot, переименовывают, проверяют содержимое и отдают с безопасными заголовками.</p>
         </div>
       </details>
       <details class="qa">
@@ -2476,6 +3173,18 @@ app.listen(3000);
 // PATCH /api/vacancies/1 {"salary":180010} → 200 {"id":1,"salary":180010}</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 28</summary>
+        <div class="answer">
+          <ul>
+            <li><b>fetch</b> — запрос к API с клиента.</li>
+            <li><b>CORS</b> — правила кросс-доменных запросов.</li>
+            <li><b>MIME-тип</b> — тип содержимого файла.</li>
+            <li><b>Path traversal</b> — попытка выйти за каталог загрузки.</li>
+            <li><b>Ограничение размера</b> — защита от больших файлов.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-29">
@@ -2483,15 +3192,15 @@ app.listen(3000);
       <details class="qa">
         <summary><span class="tag">Теория 1</span>Разница между PUT и PATCH</summary>
         <div class="answer">
-          <p><b>PUT</b> — полная замена ресурса: передаются все поля, отсутствующие могут обнулиться; идемпотентен. <b>PATCH</b> — частичное обновление: передаются только изменяемые поля; тоже обычно идемпотентен, но не обязан.</p>
+          <p><b>PUT</b> — это полная замена ресурса: шлём все поля, а чего не прислали — может обнулиться. Идемпотентен. <b>PATCH</b> — частичное обновление: передаём только то, что меняем. Обычно тоже идемпотентен, но не обязан.</p>
           <p>PUT используют для замены формы целиком, PATCH — для точечных изменений.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Проверка типа, размера и имени файла, безопасная загрузка изображений</summary>
         <div class="answer">
-          <p>Используют <code>multer</code> с ограничением <code>limits.fileSize</code> и <code>fileFilter</code> по MIME и расширению (whitelist <code>image/jpeg</code>, <code>png</code>, <code>webp</code>). Дополнительно проверяют magic-bytes (<code>file-type</code>).</p>
-          <p>Имя генерируют случайно (uuid) с безопасным расширением, не доверяют оригинальному имени (убирают <code>../</code>). Изображения перекодируют (<code>sharp</code>), хранят вне webroot и отдают с <code>Content-Disposition</code>.</p>
+          <p>Берут <code>multer</code> с ограничением <code>limits.fileSize</code> и <code>fileFilter</code> по MIME и расширению (whitelist: <code>image/jpeg</code>, <code>png</code>, <code>webp</code>). Дополнительно сверяют magic-bytes через <code>file-type</code>.</p>
+          <p>Имя генерируют случайно (uuid) с безопасным расширением, а оригинальному не доверяют (убирают <code>../</code>). Изображения перекодируют (<code>sharp</code>), хранят вне webroot и отдают с <code>Content-Disposition</code>.</p>
         </div>
       </details>
       <details class="qa">
@@ -2519,6 +3228,18 @@ app.listen(3000);
 // PATCH /api/plants/1 {"height":55} → 200 {"id":1,"height":55}</code></pre>
         </div>
       </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 29</summary>
+        <div class="answer">
+          <ul>
+            <li><b>PUT</b> — полная замена ресурса.</li>
+            <li><b>PATCH</b> — частичное изменение.</li>
+            <li><b>MIME-тип</b> — тип файла по содержимому.</li>
+            <li><b>Расширение файла</b> — суффикс имени, не гарантия типа.</li>
+            <li><b>Лимит размера</b> — максимально допустимый файл.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="ticket" id="pm4-30">
@@ -2527,14 +3248,14 @@ app.listen(3000);
         <summary><span class="tag">Теория 1</span>HTTP-статус-коды REST API при успехах и ошибках</summary>
         <div class="answer">
           <p>Успех: <b>200 OK</b> (GET/PUT/PATCH), <b>201 Created</b> (POST), <b>204 No Content</b> (DELETE).</p>
-          <p>Ошибки: <b>400</b> Bad Request (валидация), <b>401</b> Unauthorized, <b>403</b> Forbidden, <b>404</b> Not Found, <b>409</b> Conflict, <b>422</b> Unprocessable Entity, <b>500</b> Internal Server Error. 3xx — перенаправления.</p>
+          <p>Ошибки: <b>400</b> Bad Request (не прошла валидация), <b>401</b> Unauthorized, <b>403</b> Forbidden, <b>404</b> Not Found, <b>409</b> Conflict, <b>422</b> Unprocessable Entity, <b>500</b> Internal Server Error. Ну и 3xx — это перенаправления.</p>
         </div>
       </details>
       <details class="qa">
         <summary><span class="tag">Теория 2</span>Завершение сеанса при выходе и особенности JWT</summary>
         <div class="answer">
           <p>При сессиях logout удаляет сессию на сервере и очищает cookie. JWT stateless: «выход» происходит на клиенте — токен удаляют из хранилища, сервер его не отзывает.</p>
-          <p>Особенности: токен остаётся валидным до <code>exp</code>. Для отзыва нужен blacklist или refresh-токены с хранением в БД, короткий access и длинный refresh с ротацией; смена пароля или секрета инвалидирует токены.</p>
+          <p>Особенность: токен остаётся валидным до <code>exp</code>. Для отзыва нужен blacklist или refresh-токены с хранением в БД: короткий access и длинный refresh с ротацией; смена пароля или секрета инвалидирует токены.</p>
         </div>
       </details>
       <details class="qa">
@@ -2560,6 +3281,18 @@ app.patch('/api/parcels/:id', (req, res) =&gt; {
 
 app.listen(3000);
 // PATCH /api/parcels/1 {"weight":13} → 200 {"id":1,"weight":13}</code></pre>
+        </div>
+      </details>
+      <details class="qa">
+        <summary><span class="tag">Термины</span>Сложные термины к билету 30</summary>
+        <div class="answer">
+          <ul>
+            <li><b>2xx</b> — успех.</li>
+            <li><b>200 / 201 / 204</b> — OK / создано / без содержимого.</li>
+            <li><b>4xx</b> — ошибка клиента (400, 401, 403, 404).</li>
+            <li><b>5xx</b> — ошибка сервера.</li>
+            <li><b>JWT</b> — stateless-токен аутентификации.</li>
+          </ul>
         </div>
       </details>
     </article>
